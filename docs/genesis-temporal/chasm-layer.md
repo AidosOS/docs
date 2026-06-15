@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-# Genesis Temporal - CHASM Layer
+# RayDark Temporal - CHASM Layer
 
 Documentation complète de la couche CHASM.
 

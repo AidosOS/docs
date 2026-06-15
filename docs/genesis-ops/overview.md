@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Ops - Vue d'ensemble
+# RayDark Ops - Vue d'ensemble
 
-**Genesis Ops** est l'ensemble des outils DevOps et d'infrastructure pour déployer, monitorer et gouverner l'écosystème Genesis.
+**RayDark Ops** est l'ensemble des outils DevOps et d'infrastructure pour déployer, monitorer et gouverner l'écosystème RayDark.
 
 ---
 

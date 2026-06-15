@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Nexus - Vue d'ensemble
+# RayDark Nexus - Vue d'ensemble
 
-**Genesis Nexus** est le cerveau central de l'écosystème Genesis AI. Il implémente le protocole **A2A (Agent-to-Agent)** pour le routage neural des requêtes vers les agents appropriés.
+**RayDark Nexus** est le cerveau central de l'écosystème RayDark A. Il implémente le protocole **A2A (Agent-to-Agent)** pour le routage neural des requêtes vers les agents appropriés.
 
 ---
 
@@ -43,7 +43,7 @@ graph TB
     end
 
     subgraph "Execution Layer"
-        Temporal[Genesis Temporal]
+        Temporal[RayDark Temporal]
         Igon7[igon7 Engine]
         Clisis[Clisis Agent]
     end
@@ -142,7 +142,7 @@ Le Neural Router utilise des **embeddings** pour comprendre les requêtes :
 
 ```typescript
 import { NeuralRouter } from "./neural-router.ts";
-import { EmbeddingModel } from "@genesis/embeddings";
+import { EmbeddingModel } from "@raydark/embeddings";
 
 const router = new NeuralRouter({
   embeddingModel: new EmbeddingModel("text-embedding-3-small"),
@@ -282,7 +282,7 @@ await registry.register({
   
   // Métadonnées
   metadata: {
-    author: "Genesis AI Team",
+    author: "RayDark A Team",
     license: "MIT",
     tags: ["data", "analytics", "ml"],
   },
@@ -319,7 +319,7 @@ const filtered = await registry.query({
 Nexus utilise des **CRDT** (Conflict-free Replicated Data Types) pour synchroniser l'état :
 
 ```typescript
-import { CRDTMap, CRDTCounter, LWWRegister } from "@genesis/crdt";
+import { CRDTMap, CRDTCounter, LWWRegister } from "@raydark/crdt";
 
 class UnifiedState {
   // État des workflows
@@ -720,11 +720,11 @@ async function verifyMessage(
 
 ## 📚 Références
 
-- [Protocole A2A détaillé](./genesis-nexus/a2a-protocol)
-- [Routage neural](./genesis-nexus/neural-routing)
-- [Système d'agents](./genesis-nexus/agent-system)
-- [Gestion d'état](./genesis-nexus/state-management)
-- [Simulations](./genesis-nexus/simulations)
+- [Protocole A2A détaillé](./raydark-nexus/a2a-protocol)
+- [Routage neural](./raydark-nexus/neural-routing)
+- [Système d'agents](./raydark-nexus/agent-system)
+- [Gestion d'état](./raydark-nexus/state-management)
+- [Simulations](./raydark-nexus/simulations)
 
 ---
 

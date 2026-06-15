@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Quickstart Genesis AI
+# Quickstart RayDark A
 
-Démarrer rapidement avec Genesis AI en moins de 10 minutes.
+Démarrer rapidement avec RayDark A en moins de 10 minutes.
 
 ---
 
@@ -22,13 +22,13 @@ Assurez-vous d'avoir installé :
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/genesisAI4/genesis_deno.git
+git clone https://github.com/raydark-a/genesis_deno.git
 cd genesis_deno
 
 # 2. Installer les dépendances principales
 cd igon7_deno && pnpm install
 
-# 3. Démarrer Genesis Temporal (Docker)
+# 3. Démarrer RayDark Temporal (Docker)
 cd ../genesis-temporal
 docker-compose up -d
 
@@ -47,7 +47,7 @@ npm install && npm run dev
 
 ### Vérification
 
-Ouvrez votre navigateur sur `http://localhost:5173` et vous devriez voir l'interface Genesis Desktop.
+Ouvrez votre navigateur sur `http://localhost:5173` et vous devriez voir l'interface RayDark Desktop.
 
 ---
 

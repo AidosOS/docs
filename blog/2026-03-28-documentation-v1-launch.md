@@ -2,13 +2,13 @@
 slug: documentation-v1-launch
 title: 🎉 Lancement de la Documentation v1.0 Complète
 authors: [genesis-team]
-tags: [genesis, release, announcement]
+tags: [raydark, release, announcement]
 date: 2026-03-28
 ---
 
 # 🎉 Documentation v1.0 - 100% Complète et Professionnelle
 
-Nous sommes ravis d'annoncer le lancement de la **documentation v1.0 complète** de Genesis AI !
+Nous sommes ravis d'annoncer le lancement de la **documentation v1.0 complète** de RayDark A !
 
 ## 📊 Qu'est-ce qui a changé ?
 
@@ -26,7 +26,7 @@ Nous sommes ravis d'annoncer le lancement de la **documentation v1.0 complète**
   - `docs/api-reference/` - 7 fichiers d'API Reference
 
 - **Personnalisation complète** :
-  - Couleurs Genesis AI (bleu #3B82F6)
+  - Couleurs RayDark A (bleu #3B82F6)
   - Design system glassmorphism
   - Homepage professionnelle
   - Navigation optimisée
@@ -44,7 +44,7 @@ Nous sommes ravis d'annoncer le lancement de la **documentation v1.0 complète**
 ## 🎨 Nouvelle Identité Visuelle
 
 La documentation arbore maintenant :
-- 🎨 **Couleurs Genesis** : Bleu primaire (#3B82F6), Purple secondaire
+- 🎨 **Couleurs RayDark** : Bleu primaire (#3B82F6), Purple secondaire
 - ✨ **Glassmorphism** : Effets de verre dépoli
 - 🌙 **Dark mode by default** : Optimisé pour le développement
 - ⚡ **Animations fluides** : Expérience utilisateur premium
@@ -53,10 +53,10 @@ La documentation arbore maintenant :
 
 ### Documentation Technique
 
-- **igon7 Engine** : 14 fichiers sur le moteur de workflows
-- **Genesis Nexus** : 9 fichiers sur le cerveau central
+- **GON7 Engine** : 14 fichiers sur le moteur de workflows
+- **RayDark Nexus** : 9 fichiers sur le cerveau central
 - **Clisis Agent** : 6 fichiers sur l'agent système
-- **Genesis Temporal** : 7 fichiers sur les workflows durables
+- **RayDark Temporal** : 7 fichiers sur les workflows durables
 - **Cloud API** : 6 fichiers sur la sync zero-knowledge
 - **+ 6 autres projets** complètement documentés
 
@@ -78,7 +78,7 @@ La documentation arbore maintenant :
 
 ## 🙏 Remerciements
 
-Merci à toute l'équipe Genesis AI pour ce travail exceptionnel !
+Merci à toute l'équipe RayDark A pour ce travail exceptionnel !
 
 ## 📣 Prochaines Étapes
 
@@ -92,10 +92,10 @@ Merci à toute l'équipe Genesis AI pour ce travail exceptionnel !
 - 📖 [Commencer la lecture →](/docs/introduction/overview)
 - 🚀 [Quickstart →](/docs/getting-started/quickstart)
 - 📡 [API Reference →](/docs/api-reference/overview)
-- 💻 [GitHub →](https://github.com/genesisAI4/genesis-docs)
+- 💻 [GitHub →](https://github.com/raydark-a/genesis-docs)
 
 ---
 
 **Publié le :** 28 Mars 2026  
-**Par :** Genesis AI Team  
+**Par :** RayDark A Team  
 **Temps de lecture :** 3 minutes

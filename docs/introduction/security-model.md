@@ -2,15 +2,15 @@
 sidebar_position: 4
 ---
 
-# Modèle de Sécurité Genesis
+# Modèle de Sécurité RayDark
 
-La sécurité est **fondamentale** dans l'architecture de Genesis AI. Ce document détaille notre approche de sécurité zero-knowledge, nos couches de protection, et nos garanties de confidentialité.
+La sécurité est **fondamentale** dans l'architecture de RayDark A. Ce document détaille notre approche de sécurité zero-knowledge, nos couches de protection, et nos garanties de confidentialité.
 
 ---
 
 ## 🏰 Architecture de Sécurité en Profondeur
 
-Genesis implémente une **défense en profondeur** avec 5 couches de sécurité superposées :
+RayDark implémente une **défense en profondeur** avec 5 couches de sécurité superposées :
 
 ```mermaid
 graph TB
@@ -53,7 +53,7 @@ graph TB
 
 ### JWT-Based Authentication
 
-Genesis utilise des **JSON Web Tokens (JWT)** pour l'authentification :
+RayDark utilise des **JSON Web Tokens (JWT)** pour l'authentification :
 
 ```typescript
 interface GenesisJWT {
@@ -122,7 +122,7 @@ sequenceDiagram
 
 ### RBAC + ABAC Hybride
 
-Genesis combine **Role-Based Access Control (RBAC)** et **Attribute-Based Access Control (ABAC)** :
+RayDark combine **Role-Based Access Control (RBAC)** et **Attribute-Based Access Control (ABAC)** :
 
 ```typescript
 interface Permission {
@@ -274,7 +274,7 @@ const defaultConstraints: SecurityConstraint[] = [
 
 ### Deno Security Model
 
-Genesis exploite le **modèle de sécurité natif de Deno** :
+RayDark exploite le **modèle de sécurité natif de Deno** :
 
 ```bash
 # Permissions explicites requises
@@ -566,7 +566,7 @@ interface SecurityAuditLog {
 
 ### Compliance Standards
 
-Genesis est conçu pour être compliant avec :
+RayDark est conçu pour être compliant avec :
 
 | Standard | Description | Statut |
 |----------|-------------|--------|
@@ -582,7 +582,7 @@ Genesis est conçu pour être compliant avec :
 
 ### Chaos Testing Protocol
 
-Genesis implémente un **protocole de chaos testing** pour valider la résilience :
+RayDark implémente un **protocole de chaos testing** pour valider la résilience :
 
 ```typescript
 interface ChaosTestScenario {
@@ -766,9 +766,9 @@ En cas d'incident de sécurité :
 ### Contact Sécurité
 
 Pour rapporter une vulnérabilité :
+- **Email :** security@raydark.io
 
-- **Email :** security@genesisai.io
-- **PGP Key :** [Télécharger](https://genesisai.io/.well-known/security.txt)
+- **PGP Key :** [Télécharger](https://raydark.io/.well-known/security.txt)
 - **Bug Bounty :** Programme en cours de lancement
 
 ---

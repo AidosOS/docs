@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-# Genesis Temporal - Workflow Types
+# RayDark Temporal - Workflow Types
 
 Documentation des types de workflows.
 

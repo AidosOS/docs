@@ -2,9 +2,9 @@
 sidebar_position: 2
 ---
 
-# Genesis Nexus - Installation
+# RayDark Nexus - Installation
 
-Guide complet d'installation et de configuration de Genesis Nexus.
+Guide complet d'installation et de configuration de RayDark Nexus.
 
 ---
 
@@ -32,8 +32,8 @@ Guide complet d'installation et de configuration de Genesis Nexus.
 ### 1. Cloner le dépôt
 
 ```bash
-git clone https://github.com/genesisAI4/genesis-nexus.git
-cd genesis-nexus
+git clone https://github.com/raydark-a/raydark-nexus.git
+cd raydark-nexus
 ```
 
 ### 2. Installer Deno

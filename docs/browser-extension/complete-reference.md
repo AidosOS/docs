@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Browser Extension - Documentation Complète
+# RayDark Browser Extension - Documentation Complète
 
-**Genesis Extension** est une extension Chrome Manifest V3 qui injecte du contexte web dans les workflows Genesis AI et sert de pont entre le navigateur et Nexus.
+**RayDark Extension** est une extension Chrome Manifest V3 qui injecte du contexte web dans les workflows RayDark A et sert de pont entre le navigateur et Nexus.
 
 ---
 
@@ -518,7 +518,7 @@ export function App() {
   return (
     <div className="w-80 p-4">
       <header className="mb-4">
-        <h1 className="text-lg font-bold">Genesis AI</h1>
+        <h1 className="text-lg font-bold">RayDark A</h1>
         <StatusIndicator connected={connected} />
       </header>
       

@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Optimisation des Performances
 
-Guide complet d'optimisation des performances pour Genesis AI.
+Guide complet d'optimisation des performances pour RayDark A.
 
 ---
 

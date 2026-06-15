@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-# Genesis Nexus - Agent Types
+# RayDark Nexus - Agent Types
 
 Documentation complète de tous les types d'agents supportés par Nexus.
 

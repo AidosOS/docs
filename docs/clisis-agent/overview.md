@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Clisis Agent - Vue d'ensemble
 
-**Clisis Agent** est l'agent système de Genesis AI, responsable de l'interaction avec le système d'exploitation, le matériel, et l'exécution sandboxée de tâches.
+**Clisis Agent** est l'agent système de RayDark A, responsable de l'interaction avec le système d'exploitation, le matériel, et l'exécution sandboxée de tâches.
 
 ---
 
@@ -23,7 +23,7 @@ Clisis agit comme un **pont sécurisé** entre les agents AI et le système :
 ```mermaid
 graph TB
     subgraph "Interfaces"
-        Nexus[Genesis Nexus]
+        Nexus[RayDark Nexus]
         Igon7[igon7 Engine]
         User[Utilisateur]
     end

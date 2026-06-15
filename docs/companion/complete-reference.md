@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Companion - Documentation Complète
+# RayDark Companion - Documentation Complète
 
-**Genesis Companion** est l'application desktop secondaire de Genesis AI, une interface légère toujours-visible pour un accès rapide aux fonctionnalités principales.
+**RayDark Companion** est l'application desktop secondaire de RayDark A, une interface légère toujours-visible pour un accès rapide aux fonctionnalités principales.
 
 ---
 
@@ -94,7 +94,7 @@ function createTray() {
   ]);
   
   tray.setContextMenu(contextMenu);
-  tray.setToolTip('Genesis Companion');
+  tray.setToolTip('RayDark Companion');
   
   tray.on('double-click', () => {
     if (companionWindow?.isVisible()) {
@@ -261,7 +261,7 @@ export class QuickActions {
 ```json
 {
   "appId": "ai.genesis.companion",
-  "productName": "Genesis Companion",
+  "productName": "RayDark Companion",
   "directories": {
     "output": "build"
   },

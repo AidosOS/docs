@@ -2,9 +2,9 @@
 sidebar_position: 4
 ---
 
-# Genesis Nexus - Documentation Complète
+# RayDark Nexus - Documentation Complète
 
-**Genesis Nexus** est le cerveau central de l'écosystème, implémentant le protocole A2A pour la communication inter-agents et le routage neural des requêtes.
+**RayDark Nexus** est le cerveau central de l'écosystème, implémentant le protocole A2A pour la communication inter-agents et le routage neural des requêtes.
 
 ---
 
@@ -26,7 +26,7 @@ sidebar_position: 4
 ### Structure du Projet
 
 ```
-genesis-nexus/
+raydark-nexus/
 ├── src/
 │   ├── activities/              # Activités exécutables
 │   │   ├── workflow-activity.ts
@@ -131,7 +131,7 @@ genesis-nexus/
 │   │   ├── tracing.ts
 │   │   └── alerting.ts
 │   │
-│   ├── genesis-core/                # Protocole GenesisCore
+│   ├── raydark-core/                # Protocole RayDarkCore
 │   │   └── bridge.ts
 │   │
 │   ├── orchestration/           # Orchestration
@@ -224,7 +224,7 @@ genesis-nexus/
 
 ### Spécification Complète
 
-Le protocole A2A est le langage de communication universel entre tous les agents Genesis.
+Le protocole A2A est le langage de communication universel entre tous les agents RayDark.
 
 #### Message Format
 
@@ -599,14 +599,14 @@ class A2AProtocol extends EventEmitter {
 }
 ```
 
-### GenesisVault Class
+### RayDarkVault Class
 
 ```typescript
 /**
  * Coffre-fort pour la gestion des secrets
  * Utilise le chiffrement AES-256-GCM
  */
-class GenesisVault {
+class RayDarkVault {
   private static masterKey: CryptoKey | null = null;
   private static secretStore: Map<string, string> = new Map();
 
@@ -754,13 +754,13 @@ class GenesisVault {
 }
 ```
 
-### GenesisDB Class
+### RayDarkDB Class
 
 ```typescript
 /**
  * Couche de base de données avec cache Redis
  */
-class GenesisDB {
+class RayDarkDB {
   private sql: postgres.Sql | null = null;
   private redis: Redis | null = null;
   private redisPubSub: Redis | null = null;
@@ -946,7 +946,7 @@ class GenesisDB {
 
 ```json
 {
-  "workspace": ["./src/genesis-core"],
+  "workspace": ["./src/raydark-core"],
   "tasks": {
     "start": "deno run --allow-all src/main.ts",
     "dev": "deno run --watch --allow-all src/main.ts",
@@ -980,10 +980,10 @@ class GenesisDB {
 # Nexus Configuration
 NEXUS_PORT=8080
 CLAWX_LEGACY_PORT=18789
-GENESIS_NEXUS_URL=ws://localhost:8080/ws
+RAYDARK_NEXUS_URL=ws://localhost:8080/ws
 
 # Database
-DATABASE_URL=postgres://localhost:5432/genesis
+DATABASE_URL=postgres://localhost:5432/raydark
 REDIS_URL=redis://localhost:6379
 
 # Security

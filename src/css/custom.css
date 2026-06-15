@@ -1,140 +1,143 @@
 /**
- * Genesis AI Documentation - Custom Styles
- * Design system avec couleurs Genesis AI
+ * RayDark A Documentation - Custom Styles
+ * Design system dark/neon — Violet & Cyan
  */
 
 /* ============================================
-   GENESIS AI COLOR PALETTE
+   RAYDARK A COLOR PALETTE
    ============================================ */
 
 :root {
-  /* Brand Colors - Genesis Blue */
-  --genesis-blue-50: #eff6ff;
-  --genesis-blue-100: #dbeafe;
-  --genesis-blue-200: #bfdbfe;
-  --genesis-blue-300: #93c5fd;
-  --genesis-blue-400: #60a5fa;
-  --genesis-blue-500: #3b82f6;  /* Primary brand color */
-  --genesis-blue-600: #2563eb;
-  --genesis-blue-700: #1d4ed8;
-  --genesis-blue-800: #1e40af;
-  --genesis-blue-900: #1e3a8a;
-  
-  /* Genesis Purple (Secondary) */
-  --genesis-purple-500: #8b5cf6;
-  --genesis-purple-600: #7c3aed;
-  
-  /* Genesis Cyan (Accent) */
-  --genesis-cyan-500: #06b6d4;
-  --genesis-cyan-600: #0891b2;
-  
+  /* Brand Colors - Violet (Primary) */
+  --raydark-violet-50: #f5f3ff;
+  --raydark-violet-100: #ede9fe;
+  --raydark-violet-200: #ddd6fe;
+  --raydark-violet-300: #c4b5fd;
+  --raydark-violet-400: #a78bfa;
+  --raydark-violet-500: #8b5cf6;
+  --raydark-violet-600: #7c3aed;  /* Primary brand */
+  --raydark-violet-700: #6d28d9;
+  --raydark-violet-800: #5b21b6;
+  --raydark-violet-900: #4c1d95;
+
+  /* RayDark Cyan (Accent) */
+  --raydark-cyan-400: #22d3ee;
+  --raydark-cyan-500: #06b6d4;
+  --raydark-cyan-600: #0891b2;
+
+  /* Neon Accent */
+  --raydark-neon: #00e5ff;
+  --raydark-neon-glow: rgba(0, 229, 255, 0.15);
+  --raydark-neon-glow-strong: rgba(0, 229, 255, 0.3);
+
   /* Semantic Colors */
-  --genesis-success: #10b981;
-  --genesis-warning: #f59e0b;
-  --genesis-error: #ef4444;
-  
+  --raydark-success: #10b981;
+  --raydark-warning: #f59e0b;
+  --raydark-error: #ef4444;
+
   /* Background Colors - Dark Theme */
-  --genesis-bg-darkest: #030712;  /* Almost black */
-  --genesis-bg-darker: #0f172a;   /* Slate 900 */
-  --genesis-bg-dark: #1e293b;     /* Slate 800 */
-  --genesis-bg-medium: #334155;   /* Slate 700 */
-  
+  --raydark-bg-void: #050510;
+  --raydark-bg-darkest: #0a0a1a;
+  --raydark-bg-darker: #0f172a;
+  --raydark-bg-dark: #1e293b;
+  --raydark-bg-medium: #334155;
+
   /* Text Colors */
-  --genesis-text-primary: #f8fafc;
-  --genesis-text-secondary: #94a3b8;
-  --genesis-text-muted: #64748b;
-  
+  --raydark-text-primary: #f8fafc;
+  --raydark-text-secondary: #94a3b8;
+  --raydark-text-muted: #64748b;
+
   /* Glassmorphism */
-  --genesis-glass-bg: rgba(255, 255, 255, 0.05);
-  --genesis-glass-border: rgba(255, 255, 255, 0.1);
-  --genesis-glass-blur: 20px;
-  
+  --raydark-glass-bg: rgba(255, 255, 255, 0.03);
+  --raydark-glass-border: rgba(255, 255, 255, 0.06);
+  --raydark-glass-blur: 24px;
+
   /* Shadows */
-  --genesis-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --genesis-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --genesis-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --genesis-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  
-  /* Override Infima variables with Genesis colors */
-  --ifm-color-primary: var(--genesis-blue-500);
-  --ifm-color-primary-dark: var(--genesis-blue-600);
-  --ifm-color-primary-darker: var(--genesis-blue-700);
-  --ifm-color-primary-darkest: var(--genesis-blue-800);
-  --ifm-color-primary-light: var(--genesis-blue-400);
-  --ifm-color-primary-lighter: var(--genesis-blue-300);
-  --ifm-color-primary-lightest: var(--genesis-blue-200);
-  
+  --raydark-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.3);
+  --raydark-shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.4);
+  --raydark-shadow-lg: 0 10px 24px -3px rgba(0, 0, 0, 0.5);
+  --raydark-shadow-xl: 0 20px 40px -5px rgba(0, 0, 0, 0.5);
+
+  /* Override Infima variables with RayDark colors */
+  --ifm-color-primary: var(--raydark-violet-600);
+  --ifm-color-primary-dark: var(--raydark-violet-700);
+  --ifm-color-primary-darker: var(--raydark-violet-800);
+  --ifm-color-primary-darkest: var(--raydark-violet-900);
+  --ifm-color-primary-light: var(--raydark-violet-500);
+  --ifm-color-primary-lighter: var(--raydark-violet-400);
+  --ifm-color-primary-lightest: var(--raydark-violet-300);
+
   /* Code */
   --ifm-code-font-size: 90%;
   --ifm-code-font-family: 'JetBrains Mono', 'Fira Code', monospace;
   --ifm-code-padding-horizontal: 0.4rem;
   --ifm-code-padding-vertical: 0.2rem;
-  
+
   /* Links */
-  --ifm-link-color: var(--genesis-blue-400);
-  --ifm-link-hover-color: var(--genesis-blue-300);
+  --ifm-link-color: var(--raydark-cyan-400);
+  --ifm-link-hover-color: var(--raydark-neon);
   --ifm-link-hover-decoration: none;
-  
+
   /* Navbar */
-  --ifm-navbar-background-color: var(--genesis-bg-darker);
-  --ifm-navbar-link-color: var(--genesis-text-primary);
-  --ifm-navbar-link-hover-color: var(--genesis-blue-400);
-  
+  --ifm-navbar-background-color: var(--raydark-bg-darker);
+  --ifm-navbar-link-color: var(--raydark-text-primary);
+  --ifm-navbar-link-hover-color: var(--raydark-cyan-400);
+
   /* Footer */
-  --ifm-footer-background-color: var(--genesis-bg-darker);
-  --ifm-footer-title-color: var(--genesis-text-primary);
-  --ifm-footer-link-color: var(--genesis-text-secondary);
-  
+  --ifm-footer-background-color: var(--raydark-bg-darkest);
+  --ifm-footer-title-color: var(--raydark-text-primary);
+  --ifm-footer-link-color: var(--raydark-text-secondary);
+
   /* Sidebar */
-  --ifm-menu-color: var(--genesis-text-secondary);
-  --ifm-menu-color-active: var(--genesis-blue-400);
-  --ifm-menu-color-background-active: var(--genesis-glass-bg);
-  
+  --ifm-menu-color: var(--raydark-text-secondary);
+  --ifm-menu-color-active: var(--raydark-cyan-400);
+  --ifm-menu-color-background-active: var(--raydark-glass-bg);
+
   /* Table of Contents */
-  --ifm-toc-border-color: var(--genesis-bg-medium);
-  
+  --ifm-toc-border-color: var(--raydark-bg-medium);
+
   /* Search */
-  --docsearch-primary-color: var(--genesis-blue-500);
-  
+  --docsearch-primary-color: var(--raydark-violet-600);
+
   /* Code highlighting */
-  --docusaurus-highlighted-code-line-bg: rgba(59, 130, 246, 0.1);
-  --ifm-code-background: var(--genesis-bg-dark);
-  
+  --docusaurus-highlighted-code-line-bg: rgba(124, 58, 237, 0.15);
+  --ifm-code-background: var(--raydark-bg-dark);
+
   /* Admonitions */
-  --ifm-alert-background-color: var(--genesis-bg-dark);
-  --ifm-alert-border-color: var(--genesis-blue-500);
-  --ifm-alert-color: var(--genesis-text-primary);
-  
+  --ifm-alert-background-color: var(--raydark-bg-dark);
+  --ifm-alert-border-color: var(--raydark-violet-600);
+  --ifm-alert-color: var(--raydark-text-primary);
+
   /* Badges */
-  --ifm-badge-background-color: var(--genesis-blue-600);
-  --ifm-badge-border-color: var(--genesis-blue-500);
+  --ifm-badge-background-color: var(--raydark-violet-700);
+  --ifm-badge-border-color: var(--raydark-violet-600);
 }
 
 /* Light mode overrides */
 [data-theme='light'] {
-  --ifm-color-primary: var(--genesis-blue-600);
-  --ifm-color-primary-dark: var(--genesis-blue-700);
-  --ifm-color-primary-darker: var(--genesis-blue-800);
-  --ifm-color-primary-darkest: var(--genesis-blue-900);
-  --ifm-color-primary-light: var(--genesis-blue-500);
-  --ifm-color-primary-lighter: var(--genesis-blue-400);
-  --ifm-color-primary-lightest: var(--genesis-blue-300);
-  
+  --ifm-color-primary: var(--raydark-violet-700);
+  --ifm-color-primary-dark: var(--raydark-violet-800);
+  --ifm-color-primary-darker: var(--raydark-violet-900);
+  --ifm-color-primary-darkest: #3b0764;
+  --ifm-color-primary-light: var(--raydark-violet-600);
+  --ifm-color-primary-lighter: var(--raydark-violet-500);
+  --ifm-color-primary-lightest: var(--raydark-violet-400);
+
   --ifm-navbar-background-color: #ffffff;
-  --ifm-navbar-link-color: var(--genesis-bg-darker);
-  --ifm-navbar-link-hover-color: var(--genesis-blue-600);
-  
+  --ifm-navbar-link-color: var(--raydark-bg-darkest);
+  --ifm-navbar-link-hover-color: var(--raydark-violet-700);
+
   --ifm-footer-background-color: #f8fafc;
-  --ifm-footer-title-color: var(--genesis-bg-darker);
-  --ifm-footer-link-color: var(--genesis-text-muted);
-  
-  --ifm-menu-color: var(--genesis-text-muted);
-  --ifm-menu-color-active: var(--genesis-blue-600);
-  
+  --ifm-footer-title-color: var(--raydark-bg-darkest);
+  --ifm-footer-link-color: var(--raydark-text-muted);
+
+  --ifm-menu-color: var(--raydark-text-muted);
+  --ifm-menu-color-active: var(--raydark-violet-700);
+
   --ifm-background-color: #ffffff;
   --ifm-background-surface-color: #f1f5f9;
-  
-  --docusaurus-highlighted-code-line-bg: rgba(59, 130, 246, 0.15);
+
+  --docusaurus-highlighted-code-line-bg: rgba(124, 58, 237, 0.15);
 }
 
 /* ============================================
@@ -158,7 +161,7 @@ a:focus,
 button:focus,
 input:focus,
 textarea:focus {
-  outline: 2px solid var(--genesis-blue-400);
+  outline: 2px solid var(--raydark-cyan-400);
   outline-offset: 2px;
 }
 
@@ -167,15 +170,19 @@ textarea:focus {
    ============================================ */
 
 .navbar {
-  backdrop-filter: blur(var(--genesis-glass-blur));
-  border-bottom: 1px solid var(--genesis-glass-border);
-  box-shadow: var(--genesis-shadow-md);
+  backdrop-filter: blur(var(--raydark-glass-blur));
+  border-bottom: 1px solid var(--raydark-glass-border);
+  box-shadow: var(--raydark-shadow-md);
 }
 
 .navbar__brand {
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--genesis-text-primary);
+  color: var(--raydark-text-primary);
+  background: linear-gradient(135deg, var(--raydark-violet-400), var(--raydark-cyan-400));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .navbar__logo {
@@ -204,13 +211,13 @@ textarea:focus {
 }
 
 .menu__link:hover {
-  background-color: var(--genesis-glass-bg);
+  background-color: var(--raydark-glass-bg);
 }
 
 .menu__link--active {
   font-weight: 600;
-  background-color: var(--genesis-glass-bg);
-  border-left: 3px solid var(--genesis-blue-500);
+  background-color: var(--raydark-glass-bg);
+  border-left: 3px solid var(--raydark-blue-500);
 }
 
 .menu__list-item-collapsible {
@@ -219,7 +226,7 @@ textarea:focus {
 }
 
 .menu__list-item-collapsible:hover {
-  background-color: var(--genesis-glass-bg);
+  background-color: var(--raydark-glass-bg);
 }
 
 /* ============================================
@@ -234,7 +241,7 @@ textarea:focus {
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
-  background: linear-gradient(135deg, var(--genesis-blue-400), var(--genesis-purple-500));
+  background: linear-gradient(135deg, var(--raydark-blue-400), var(--raydark-purple-500));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -245,8 +252,8 @@ textarea:focus {
   font-weight: 700;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  color: var(--genesis-text-primary);
-  border-bottom: 1px solid var(--genesis-bg-medium);
+  color: var(--raydark-text-primary);
+  border-bottom: 1px solid var(--raydark-bg-medium);
   padding-bottom: 0.5rem;
 }
 
@@ -255,12 +262,12 @@ textarea:focus {
   font-weight: 600;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: var(--genesis-text-primary);
+  color: var(--raydark-text-primary);
 }
 
 .markdown p {
   margin-bottom: 1rem;
-  color: var(--genesis-text-secondary);
+  color: var(--raydark-text-secondary);
 }
 
 .markdown ul,
@@ -271,7 +278,7 @@ textarea:focus {
 
 .markdown li {
   margin-bottom: 0.5rem;
-  color: var(--genesis-text-secondary);
+  color: var(--raydark-text-secondary);
 }
 
 /* ============================================
@@ -283,14 +290,14 @@ code {
   font-size: 0.875em;
   padding: 0.2em 0.4em;
   border-radius: 0.375rem;
-  background-color: var(--genesis-bg-dark);
-  color: var(--genesis-text-primary);
+  background-color: var(--raydark-bg-dark);
+  color: var(--raydark-text-primary);
 }
 
 pre code {
   padding: 1.25rem;
-  background-color: var(--genesis-bg-darker);
-  border: 1px solid var(--genesis-glass-border);
+  background-color: var(--raydark-bg-darker);
+  border: 1px solid var(--raydark-glass-border);
   border-radius: 0.5rem;
   line-height: 1.6;
 }
@@ -301,7 +308,7 @@ pre code {
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
-  border-left: 3px solid var(--genesis-blue-500);
+  border-left: 3px solid var(--raydark-blue-500);
 }
 
 /* ============================================
@@ -311,19 +318,19 @@ pre code {
 table {
   border-radius: 0.5rem;
   overflow: hidden;
-  border: 1px solid var(--genesis-bg-medium);
+  border: 1px solid var(--raydark-bg-medium);
 }
 
 table thead tr {
-  background-color: var(--genesis-bg-dark);
+  background-color: var(--raydark-bg-dark);
 }
 
 table tbody tr {
-  border-bottom: 1px solid var(--genesis-bg-medium);
+  border-bottom: 1px solid var(--raydark-bg-medium);
 }
 
 table tbody tr:nth-of-type(even) {
-  background-color: var(--genesis-glass-bg);
+  background-color: var(--raydark-glass-bg);
 }
 
 table td,
@@ -343,27 +350,27 @@ table th {
 
 .admonition-note {
   --ifm-alert-background-color: rgba(59, 130, 246, 0.1);
-  --ifm-alert-border-color: var(--genesis-blue-500);
+  --ifm-alert-border-color: var(--raydark-blue-500);
 }
 
 .admonition-tip {
   --ifm-alert-background-color: rgba(16, 185, 129, 0.1);
-  --ifm-alert-border-color: var(--genesis-success);
+  --ifm-alert-border-color: var(--raydark-success);
 }
 
 .admonition-warning {
   --ifm-alert-background-color: rgba(245, 158, 11, 0.1);
-  --ifm-alert-border-color: var(--genesis-warning);
+  --ifm-alert-border-color: var(--raydark-warning);
 }
 
 .admonition-danger {
   --ifm-alert-background-color: rgba(239, 68, 68, 0.1);
-  --ifm-alert-border-color: var(--genesis-error);
+  --ifm-alert-border-color: var(--raydark-error);
 }
 
 .admonition-info {
   --ifm-alert-background-color: rgba(6, 182, 212, 0.1);
-  --ifm-alert-border-color: var(--genesis-cyan-500);
+  --ifm-alert-border-color: var(--raydark-cyan-500);
 }
 
 /* ============================================
@@ -378,14 +385,14 @@ table th {
 }
 
 .button--primary {
-  background-color: var(--genesis-blue-600);
+  background-color: var(--raydark-blue-600);
   border: none;
 }
 
 .button--primary:hover {
-  background-color: var(--genesis-blue-500);
+  background-color: var(--raydark-blue-500);
   transform: translateY(-1px);
-  box-shadow: var(--genesis-shadow-lg);
+  box-shadow: var(--raydark-shadow-lg);
 }
 
 /* ============================================
@@ -394,16 +401,16 @@ table th {
 
 .card {
   border-radius: 0.75rem;
-  border: 1px solid var(--genesis-glass-border);
-  background-color: var(--genesis-glass-bg);
-  backdrop-filter: blur(var(--genesis-glass-blur));
+  border: 1px solid var(--raydark-glass-border);
+  background-color: var(--raydark-glass-bg);
+  backdrop-filter: blur(var(--raydark-glass-blur));
   transition: all 0.3s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--genesis-shadow-xl);
-  border-color: var(--genesis-blue-500);
+  box-shadow: var(--raydark-shadow-xl);
+  border-color: var(--raydark-blue-500);
 }
 
 /* ============================================
@@ -411,14 +418,14 @@ table th {
    ============================================ */
 
 div[class^='announcementBar_'] {
-  background: linear-gradient(90deg, var(--genesis-blue-900), var(--genesis-purple-600));
-  color: var(--genesis-text-primary);
+  background: linear-gradient(90deg, var(--raydark-blue-900), var(--raydark-purple-600));
+  color: var(--raydark-text-primary);
   font-weight: 500;
-  border-bottom: 1px solid var(--genesis-glass-border);
+  border-bottom: 1px solid var(--raydark-glass-border);
 }
 
 div[class^='announcementBar_'] a {
-  color: var(--genesis-blue-300);
+  color: var(--raydark-blue-300);
   text-decoration: underline;
 }
 
@@ -432,16 +439,16 @@ div[class^='announcementBar_'] a {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--genesis-bg-darker);
+  background: var(--raydark-bg-darker);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--genesis-bg-medium);
+  background: var(--raydark-bg-medium);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--genesis-blue-600);
+  background: var(--raydark-blue-600);
 }
 
 /* ============================================
@@ -482,9 +489,9 @@ div[class^='announcementBar_'] a {
    ============================================ */
 
 .glass-card {
-  background: var(--genesis-glass-bg);
-  backdrop-filter: blur(var(--genesis-glass-blur));
-  border: 1px solid var(--genesis-glass-border);
+  background: var(--raydark-glass-bg);
+  backdrop-filter: blur(var(--raydark-glass-blur));
+  border: 1px solid var(--raydark-glass-border);
   border-radius: 1rem;
   padding: 1.5rem;
 }
@@ -500,16 +507,16 @@ div[class^='announcementBar_'] a {
 
 .gradient-genesis {
   background: linear-gradient(135deg, 
-    var(--genesis-blue-500) 0%,
-    var(--genesis-purple-500) 50%,
-    var(--genesis-cyan-500) 100%
+    var(--raydark-blue-500) 0%,
+    var(--raydark-purple-500) 50%,
+    var(--raydark-cyan-500) 100%
   );
 }
 
 .gradient-text {
   background: linear-gradient(135deg, 
-    var(--genesis-blue-400) 0%,
-    var(--genesis-purple-400) 100%
+    var(--raydark-blue-400) 0%,
+    var(--raydark-purple-400) 100%
   );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

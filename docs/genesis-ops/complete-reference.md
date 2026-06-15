@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Ops - Documentation Complète
+# RayDark Ops - Documentation Complète
 
-**Genesis Ops** est l'ensemble des outils DevOps et d'infrastructure pour déployer, monitorer et gouverner l'écosystème Genesis AI avec Kubernetes, Terraform, Prometheus et Grafana.
+**RayDark Ops** est l'ensemble des outils DevOps et d'infrastructure pour déployer, monitorer et gouverner l'écosystème RayDark A avec Kubernetes, Terraform, Prometheus et Grafana.
 
 ---
 
@@ -612,7 +612,7 @@ groups:
 ```json
 {
   "dashboard": {
-    "title": "Genesis AI Overview",
+    "title": "RayDark A Overview",
     "panels": [
       {
         "title": "Request Rate",
@@ -671,7 +671,7 @@ groups:
 
 set -e
 
-echo "=== Genesis Health Check ==="
+echo "=== RayDark Health Check ==="
 
 # Check Kubernetes pods
 echo "Checking Kubernetes pods..."

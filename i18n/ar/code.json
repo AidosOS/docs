@@ -1,0 +1,42 @@
+{
+  "RayDark A Documentation": {
+    "message": "وثائق RayDark A",
+    "description": "The title in the navbar"
+  },
+  "Docs": {
+    "message": "الوثائق",
+    "description": "The docs navbar label"
+  },
+  "API": {
+    "message": "API",
+    "description": "The API dropdown label in navbar"
+  },
+  "API Playground": {
+    "message": "ملعب API",
+    "description": "Link to API playground"
+  },
+  "REST API": {
+    "message": "REST API",
+    "description": "REST API nav label"
+  },
+  "GraphQL": {
+    "message": "GraphQL",
+    "description": "GraphQL nav label"
+  },
+  "gRPC": {
+    "message": "gRPC",
+    "description": "gRPC nav label"
+  },
+  "WebSocket": {
+    "message": "WebSocket",
+    "description": "WebSocket nav label"
+  },
+  "SDK": {
+    "message": "SDK",
+    "description": "SDK nav label"
+  },
+  "GitHub": {
+    "message": "GitHub",
+    "description": "GitHub nav label"
+  }
+}

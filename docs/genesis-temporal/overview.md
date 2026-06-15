@@ -2,15 +2,15 @@
 sidebar_position: 1
 ---
 
-# Genesis Temporal - Vue d'ensemble
+# RayDark Temporal - Vue d'ensemble
 
-**Genesis Temporal** est un serveur de workflows durables basé sur Temporal.io, optimisé pour l'écosystème Genesis AI avec une couche CHASM personnalisée pour la coordination de machines à états hétérogènes.
+**RayDark Temporal** est un serveur de workflows durables basé sur Temporal.io, optimisé pour l'écosystème RayDark A avec une couche CHASM personnalisée pour la coordination de machines à états hétérogènes.
 
 ---
 
-## 🎯 Rôle de Genesis Temporal
+## 🎯 Rôle de RayDark Temporal
 
-Temporal fournit l'**exécution durable** garantie pour tous les workflows Genesis :
+Temporal fournit l'**exécution durable** garantie pour tous les workflows RayDark :
 - **Persistance** : État sauvegardé après chaque étape
 - **Reprise** : Redémarre automatiquement après une panne
 - **Scaling** : Distribution sur plusieurs workers
@@ -108,7 +108,7 @@ sequenceDiagram
 
 ### Custom State Machine Coordination
 
-Genesis Temporal inclut une couche **CHASM** (Custom Heterogeneous Agent State Machine) pour coordonner des machines à états multiples :
+RayDark Temporal inclut une couche **CHASM** (Custom Heterogeneous Agent State Machine) pour coordonner des machines à états multiples :
 
 ```go
 // chasm/engine.go
@@ -151,7 +151,7 @@ type Component interface {
 package workflows
 
 import (
-    "github.com/genesisAI4/genesis-temporal/chasm"
+    "github.com/raydark-a/raydark-temporal/chasm"
     "go.temporal.io/sdk/workflow"
 )
 
@@ -396,14 +396,14 @@ func (e *MatchingEngine) PollWorkflowTaskQueue(
 persistence:
   defaultStore:
     pluginName: "sqlite"
-    databaseName: "/tmp/genesis-temporal.db"
+    databaseName: "/tmp/raydark-temporal.db"
     connectAttributes:
       _busy_timeout: "5000"
       _txlock: "immediate"
   
   visibilityStore:
     pluginName: "sqlite"
-    databaseName: "/tmp/genesis-temporal-visibility.db"
+    databaseName: "/tmp/raydark-temporal-visibility.db"
 
 log:
   level: "debug"
@@ -514,7 +514,7 @@ volumes:
 
 ```bash
 # Développement (SQLite in-memory)
-cd genesis-temporal
+cd raydark-temporal
 make start
 
 # Développement avec persistance
@@ -568,7 +568,7 @@ scrape_configs:
 
 ### Dashboard Grafana
 
-Genesis Temporal inclut des dashboards Grafana pré-configurés :
+RayDark Temporal inclut des dashboards Grafana pré-configurés :
 
 - **Workflow Executions** : Taux d'exécution, succès, échecs
 - **Task Queue Health** : Taille des files, latence de dispatch
@@ -587,7 +587,7 @@ package chasm_test
 
 import (
     "testing"
-    "github.com/genesisAI4/genesis-temporal/chasm"
+    "github.com/raydark-a/raydark-temporal/chasm"
     "github.com/stretchr/testify/assert"
 )
 
@@ -621,12 +621,12 @@ func TestEngineStartExecution(t *testing.T) {
 
 ## 📚 Références
 
-- [Architecture détaillée](./genesis-temporal/architecture)
-- [Workflows](./genesis-temporal/workflows)
-- [Activities](./genesis-temporal/activities)
-- [CHASM Layer](./genesis-temporal/chasm-layer)
-- [Déploiement](./genesis-temporal/deployment)
-- [Monitoring](./genesis-temporal/monitoring)
+- [Architecture détaillée](./raydark-temporal/architecture)
+- [Workflows](./raydark-temporal/workflows)
+- [Activities](./raydark-temporal/activities)
+- [CHASM Layer](./raydark-temporal/chasm-layer)
+- [Déploiement](./raydark-temporal/deployment)
+- [Monitoring](./raydark-temporal/monitoring)
 
 ---
 

@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Genesis Temporal - Services
+# RayDark Temporal - Services
 
 Documentation des services Temporal.
 

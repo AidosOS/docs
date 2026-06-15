@@ -1,8 +1,7 @@
 {
-  "name": "genesis-docs",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Documentation complète de l'écosystème Genesis AI",
+  "name": "raydark-docs",
+  "version": "2.0.0",
+  "description": "Documentation complète de l'écosystème RayDark A",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -59,10 +58,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/genesisAI4/genesis-docs.git"
+    "url": "https://github.com/raydark-a/raydark-docs.git"
   },
   "keywords": [
-    "genesis",
+    "raydark",
     "ai",
     "documentation",
     "docusaurus",
@@ -70,10 +69,10 @@
     "agents",
     "orchestration"
   ],
-  "author": "Genesis AI Team",
+  "author": "RayDark A Team",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/genesisAI4/genesis-docs/issues"
+    "url": "https://github.com/raydark-a/raydark-docs/issues"
   },
-  "homepage": "https://genesisAI4.github.io/genesis-docs"
+  "homepage": "https://raydark-a.github.io/raydark-docs"
 }

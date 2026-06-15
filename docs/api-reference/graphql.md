@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # GraphQL API
 
-Documentation de l'API GraphQL de Genesis AI.
+Documentation de l'API GraphQL de RayDark A.
 
 ---
 

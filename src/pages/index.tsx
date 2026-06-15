@@ -6,31 +6,46 @@ import Layout from '@theme/Layout';
 
 import styles from './index.module.css';
 
+const PROJECTS = [
+  { name: 'igon7 Engine', icon: '⚡', desc: "Moteur d'orchestration workflows DAG — 304+ nœuds", path: '/docs/igon7-engine/overview' },
+  { name: 'RayDark Nexus', icon: '🧠', desc: 'Cerveau central — routage neural & protocole A2A v2', path: '/docs/genesis-nexus/overview' },
+  { name: 'Clisis Agent', icon: '🛡️', desc: "Agent système — Guardian Layer 4 couches", path: '/docs/clisis-agent/overview' },
+  { name: 'RayDark Temporal', icon: '⏱️', desc: 'Workflows durables — Temporal + CHASM custom', path: '/docs/genesis-temporal/overview' },
+];
+
+const FEATURES = [
+  { title: '🔐 Zero-Knowledge', desc: 'Chiffrement AES-256-GCM de bout en bout' },
+  { title: '🤖 Multi-Agents', desc: '12 projets interconnectés via A2A v2' },
+  { title: '⚡ Workflows Durables', desc: 'Exécution garantie — Temporal + igon7' },
+  { title: '🔌 MCP-Native', desc: 'Model Context Protocol pour outils LLM' },
+  { title: '📊 Observabilité', desc: 'Prometheus, Grafana, tracing distribué' },
+  { title: '🚀 Cloud-Ready', desc: 'Kubernetes, Terraform, CI/CD automatisé' },
+];
+
 function HomepageHeader() {
   const {siteConfig} = useDocusaurusContext();
   return (
-    <header className={clsx('hero hero--primary', styles.heroBanner)}>
+    <header className={styles.heroBanner}>
+      <div className={styles.heroGrid} />
       <div className="container">
-        <h1 className="hero__title gradient-text">
-          {siteConfig.title}
+        <div className={styles.heroBadge}>Écosystème Multi-Agents v2.0</div>
+        <h1 className={styles.heroTitle}>
+          {siteConfig.title.split(' ')[0]} <span className={styles.heroTitleAccent}>A</span>
         </h1>
-        <p className="hero__subtitle">
-          {siteConfig.tagline}
-        </p>
-        <p className="hero__description">
-          Documentation complète et approfondie de l'écosystème Genesis AI - 
-          Orchestration distribuée de workflows AI avec 12 projets interconnectés.
+        <p className={styles.heroSubtitle}>
+          Documentation de l'écosystème <strong>RayDark A</strong> — 12 projets interconnectés,<br />
+          orchestration distribuée, zero-knowledge & MCP-natif.
         </p>
         <div className={styles.buttons}>
           <Link
-            className="button button--primary button--lg"
+            className={styles.btnPrimary}
             to="/docs/introduction/overview">
-            🚀 Commencer
+            Commencer →
           </Link>
           <Link
-            className="button button--secondary button--lg margin-left--md"
+            className={styles.btnSecondary}
             to="/docs/api-reference/overview">
-            📡 API Reference
+            API Reference
           </Link>
         </div>
       </div>
@@ -43,74 +58,20 @@ function HomepageQuickLinks() {
     <section className={styles.quickLinks}>
       <div className="container">
         <div className="row">
-          <div className="col col--3">
-            <div className="card glass-card">
-              <div className="card__header">
-                <h3>📦 igon7 Engine</h3>
-              </div>
-              <div className="card__body">
-                <p>Moteur d'orchestration de workflows DAG avec 304+ noeuds</p>
-              </div>
-              <div className="card__footer">
+          {PROJECTS.map((p) => (
+            <div key={p.name} className="col col--3">
+              <div className={styles.quickCard}>
+                <div className={styles.quickCardIcon}>{p.icon}</div>
+                <h3 className={styles.quickCardTitle}>{p.name}</h3>
+                <p className={styles.quickCardDesc}>{p.desc}</p>
                 <Link
-                  className="button button--primary button--block"
-                  to="/docs/igon7-engine/overview">
+                  className={styles.quickCardLink}
+                  to={p.path}>
                   Voir la doc →
                 </Link>
               </div>
             </div>
-          </div>
-          <div className="col col--3">
-            <div className="card glass-card">
-              <div className="card__header">
-                <h3>🧠 Genesis Nexus</h3>
-              </div>
-              <div className="card__body">
-                <p>Cerveau central avec protocole A2A et routage neural</p>
-              </div>
-              <div className="card__footer">
-                <Link
-                  className="button button--primary button--block"
-                  to="/docs/genesis-nexus/overview">
-                  Voir la doc →
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="col col--3">
-            <div className="card glass-card">
-              <div className="card__header">
-                <h3>🛡️ Clisis Agent</h3>
-              </div>
-              <div className="card__body">
-                <p>Agent système avec Guardian Layer 4 couches</p>
-              </div>
-              <div className="card__footer">
-                <Link
-                  className="button button--primary button--block"
-                  to="/docs/clisis-agent/overview">
-                  Voir la doc →
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="col col--3">
-            <div className="card glass-card">
-              <div className="card__header">
-                <h3>⏱️ Genesis Temporal</h3>
-              </div>
-              <div className="card__body">
-                <p>Workflows durables avec couche CHASM personnalisée</p>
-              </div>
-              <div className="card__footer">
-                <Link
-                  className="button button--primary button--block"
-                  to="/docs/genesis-temporal/overview">
-                  Voir la doc →
-                </Link>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -118,54 +79,17 @@ function HomepageQuickLinks() {
 }
 
 function HomepageFeatures() {
-  const features = [
-    {
-      title: '🔐 Zero-Knowledge',
-      description: 'Chiffrement de bout en bout avec AES-256-GCM',
-      icon: '🔐',
-    },
-    {
-      title: '🤖 Multi-Agents',
-      description: '12 projets interconnectés avec protocole A2A',
-      icon: '🤖',
-    },
-    {
-      title: '⚡ Workflows Durables',
-      description: 'Exécution garantie avec Temporal et igon7',
-      icon: '⚡',
-    },
-    {
-      title: '🎨 Glassmorphism UI',
-      description: 'Interface premium avec design system unifié',
-      icon: '🎨',
-    },
-    {
-      title: '📊 Monitoring',
-      description: 'Prometheus, Grafana et tracing distribués',
-      icon: '📊',
-    },
-    {
-      title: '🚀 Production-Ready',
-      description: 'Kubernetes, Terraform et CI/CD automatisés',
-      icon: '🚀',
-    },
-  ];
-
   return (
     <section className={styles.features}>
       <div className="container">
-        <h2 className={styles.featuresTitle}>Pourquoi Genesis AI ?</h2>
+        <h2 className={styles.featuresTitle}>Pourquoi <span className={styles.heroTitleAccent}>RayDark A</span> ?</h2>
         <div className="row">
-          {features.map((feature, idx) => (
-            <div key={idx} className="col col--4 margin-bottom--lg">
-              <div className="card glass-card text--center">
-                <div className="card__header">
-                  <div className={styles.featureIcon}>{feature.icon}</div>
-                  <h3>{feature.title}</h3>
-                </div>
-                <div className="card__body">
-                  <p>{feature.description}</p>
-                </div>
+          {FEATURES.map((f, i) => (
+            <div key={i} className="col col--4 margin-bottom--lg">
+              <div className={styles.featureCard}>
+                <div className={styles.featureIcon}>{f.title.split(' ')[0]}</div>
+                <h3 className={styles.featureCardTitle}>{f.title}</h3>
+                <p className={styles.featureCardDesc}>{f.desc}</p>
               </div>
             </div>
           ))}
@@ -180,7 +104,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Documentation Officielle"
-      description="Documentation complète de l'écosystème Genesis AI - Orchestration distribuée de workflows AI">
+      description="Documentation complète de l'écosystème RayDark A — Orchestration distribuée d'agents intelligents">
       <HomepageHeader />
       <main>
         <HomepageQuickLinks />

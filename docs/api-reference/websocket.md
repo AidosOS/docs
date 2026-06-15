@@ -4,7 +4,7 @@ sidebar_position: 5
 
 # WebSocket API
 
-Documentation de l'API WebSocket de Genesis AI.
+Documentation de l'API WebSocket de RayDark A.
 
 ---
 

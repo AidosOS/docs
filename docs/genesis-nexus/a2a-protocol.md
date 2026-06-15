@@ -2,7 +2,7 @@
 sidebar_position: 2
 ---
 
-# Genesis Nexus - Protocole A2A Détaillé
+# RayDark Nexus - Protocole A2A Détaillé
 
 Spécification complète du protocole Agent-to-Agent (A2A).
 
@@ -10,7 +10,7 @@ Spécification complète du protocole Agent-to-Agent (A2A).
 
 ## 📡 Vue d'ensemble du Protocole A2A
 
-Le protocole **A2A (Agent-to-Agent)** est le langage de communication universel entre tous les agents de l'écosystème Genesis.
+Le protocole **A2A (Agent-to-Agent)** est le langage de communication universel entre tous les agents de l'écosystème RayDark.
 
 ---
 

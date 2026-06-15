@@ -4,7 +4,7 @@ sidebar_position: 4
 
 # gRPC API
 
-Documentation de l'API gRPC de Genesis AI.
+Documentation de l'API gRPC de RayDark A.
 
 ---
 

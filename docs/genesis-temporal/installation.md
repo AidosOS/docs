@@ -2,9 +2,9 @@
 sidebar_position: 2
 ---
 
-# Genesis Temporal - Installation
+# RayDark Temporal - Installation
 
-Guide complet d'installation de Genesis Temporal.
+Guide complet d'installation de RayDark Temporal.
 
 ---
 
@@ -23,7 +23,7 @@ Guide complet d'installation de Genesis Temporal.
 ### 1. Cloner
 
 ```bash
-git clone https://github.com/genesisAI4/genesis-temporal.git
+git clone https://github.com/raydark-a/raydark-temporal.git
 cd genesis-temporal
 ```
 

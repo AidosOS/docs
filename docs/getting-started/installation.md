@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Installation Complète
 
-Guide détaillé pour installer tous les composants de Genesis AI.
+Guide détaillé pour installer tous les composants de RayDark A.
 
 ---
 
@@ -23,7 +23,7 @@ Guide détaillé pour installer tous les composants de Genesis AI.
 | **Deno** | v1.40+ | [deno.land](https://deno.land/) | Projects Deno |
 | **Node.js** | v20+ | [nodejs.org](https://nodejs.org/) | Projects Node.js |
 | **PNPM** | v8+ | [pnpm.io](https://pnpm.io/) | Monorepo igon7 |
-| **Go** | v1.26+ | [go.dev](https://go.dev/) | Genesis Temporal |
+| **Go** | v1.26+ | [go.dev](https://go.dev/) | RayDark Temporal |
 | **Docker** | v24+ | [docker.com](https://docker.com/) | Infrastructure |
 | **Git** | v2.40+ | [git-scm.com](https://git-scm.com/) | Version control |
 
@@ -46,7 +46,7 @@ pnpm install
 pnpm test
 ```
 
-### 2. Genesis Nexus
+### 2. RayDark Nexus
 
 ```bash
 cd genesis-nexus
@@ -58,7 +58,7 @@ deno install
 deno task test
 ```
 
-### 3. Genesis Temporal
+### 3. RayDark Temporal
 
 ```bash
 cd genesis-temporal

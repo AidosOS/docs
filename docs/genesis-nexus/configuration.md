@@ -2,16 +2,16 @@
 sidebar_position: 3
 ---
 
-# Genesis Nexus - Configuration
+# RayDark Nexus - Configuration
 
-Guide de configuration avancée de Genesis Nexus.
+Guide de configuration avancée de RayDark Nexus.
 
 ---
 
 ## 📁 Structure de configuration
 
 ```
-genesis-nexus/
+raydark-nexus/
 ├── deno.json
 ├── deno.lock
 ├── .env
@@ -30,9 +30,9 @@ genesis-nexus/
 
 ```json
 {
-  "name": "@genesis/nexus",
+  "name": "@raydark/nexus",
   "version": "1.0.0",
-  "workspace": ["./src/genesis-core"],
+  "workspace": ["./src/raydark-core"],
 
   "tasks": {
     "start": "deno run --allow-all src/main.ts",
@@ -112,7 +112,7 @@ ENCRYPTION_ALGORITHM=aes-256-gcm
 IGON7_URL=ws://localhost:18791
 CLISIS_URL=ws://localhost:18792
 TEMPORAL_ADDRESS=localhost:7233
-CLOUD_API_URL=https://api.genesisai.io
+CLOUD_API_URL=https://api.raydark.io
 
 # -------------------------------------------
 # A2A Protocol Configuration

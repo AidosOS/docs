@@ -213,6 +213,22 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'category',
+      label: 'Tutorials',
+      link: {
+        type: 'generated-index',
+        title: 'Tutorials',
+        slug: '/tutorials',
+      },
+      items: [
+        'tutorials/first-agent',
+        'tutorials/create-mcp',
+        'tutorials/workflow-basics',
+        'tutorials/cross-device-sync',
+        'tutorials/marketplace-publish',
+      ],
+    },
+    {
+      type: 'category',
       label: 'Advanced Topics',
       items: [
         'advanced/performance-optimization',

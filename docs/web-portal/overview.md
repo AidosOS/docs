@@ -4,13 +4,13 @@ sidebar_position: 1
 
 # Web Portal - Vue d'ensemble
 
-**Genesis Web Portal** est le portail web Next.js servant de landing page et d'interface cloud pour Genesis AI.
+**RayDark Web Portal** est le portail web Next.js servant de landing page et d'interface cloud pour RayDark A.
 
 ---
 
 ## 🌐 Fonctionnalités
 
-- **Landing Page** : Présentation de Genesis AI
+- **Landing Page** : Présentation de RayDark A
 - **Cloud App** : Interface web complète
 - **Dashboard** : Monitoring et gestion
 - **Documentation** : Accès aux docs

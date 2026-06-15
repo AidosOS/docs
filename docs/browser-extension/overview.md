@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # Browser Extension - Vue d'ensemble
 
-**Genesis Extension** est une extension Chrome Manifest V3 qui injecte du contexte web dans les workflows Genesis AI.
+**RayDark Extension** est une extension Chrome Manifest V3 qui injecte du contexte web dans les workflows RayDark A.
 
 ---
 

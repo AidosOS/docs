@@ -2,9 +2,9 @@
 sidebar_position: 6
 ---
 
-# Genesis Temporal - Deployment
+# RayDark Temporal - Deployment
 
-Guide de déploiement de Genesis Temporal.
+Guide de déploiement de RayDark Temporal.
 
 ---
 

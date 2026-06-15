@@ -34,7 +34,7 @@ clisis > audit
 clisis > agents
 ```
 
-### Query Genesis brain
+### Query RayDark brain
 
 ```bash
 clisis > ask <query>

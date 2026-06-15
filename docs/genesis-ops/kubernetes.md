@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-# Genesis Ops - Kubernetes
+# RayDark Ops - Kubernetes
 
 Documentation des manifests Kubernetes.
 

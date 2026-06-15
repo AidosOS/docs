@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # Scaling Strategies
 
-Stratégies de scaling pour Genesis AI.
+Stratégies de scaling pour RayDark A.
 
 ---
 

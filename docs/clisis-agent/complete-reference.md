@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Clisis Agent - Documentation Complète
 
-**Clisis Agent** est l'agent système de Genesis AI, responsable de l'interaction avec le système d'exploitation, le matériel, et l'exécution sandboxée de tâches avec une sécurité renforcée.
+**Clisis Agent** est l'agent système de RayDark A, responsable de l'interaction avec le système d'exploitation, le matériel, et l'exécution sandboxée de tâches avec une sécurité renforcée.
 
 ---
 
@@ -1178,7 +1178,7 @@ clisis > audit
 # Lister les agents
 clisis > agents
 
-# Query Genesis brain
+# Query RayDark brain
 clisis > ask <query>
 
 # Diagnostiques

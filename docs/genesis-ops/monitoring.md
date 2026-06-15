@@ -2,7 +2,7 @@
 sidebar_position: 4
 ---
 
-# Genesis Ops - Monitoring
+# RayDark Ops - Monitoring
 
 Documentation du monitoring avec Prometheus et Grafana.
 
@@ -91,7 +91,7 @@ groups:
 ```json
 {
   "dashboard": {
-    "title": "Genesis AI Overview",
+    "title": "RayDark A Overview",
     "panels": [
       {
         "title": "Request Rate",

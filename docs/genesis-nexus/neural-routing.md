@@ -2,7 +2,7 @@
 sidebar_position: 3
 ---
 
-# Genesis Nexus - Routage Neural
+# RayDark Nexus - Routage Neural
 
 Implémentation détaillée du routage neural des requêtes.
 

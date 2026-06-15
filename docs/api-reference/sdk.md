@@ -4,7 +4,7 @@ sidebar_position: 6
 
 # SDK
 
-Documentation des SDKs Genesis AI.
+Documentation des SDKs RayDark A.
 
 ---
 

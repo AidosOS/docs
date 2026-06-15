@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# Genesis Nexus - A2A Protocol
+# RayDark Nexus - A2A Protocol
 
 Spécification complète du protocole Agent-to-Agent.
 

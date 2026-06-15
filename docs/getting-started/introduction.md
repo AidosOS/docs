@@ -2,13 +2,13 @@
 sidebar_position: 1
 ---
 
-# Introduction to Genesis AI
+# Introduction to RayDark A
 
-Welcome to Genesis AI - your universal personal AI assistant that automates your digital life.
+Welcome to RayDark A - your universal personal AI assistant that automates your digital life.
 
-## What is Genesis AI?
+## What is RayDark A?
 
-Genesis AI is an AI-powered automation platform that combines:
+RayDark A is an AI-powered automation platform that combines:
 - **Natural Language Understanding**: Just describe what you want
 - **Unlimited Integrations**: Auto-generate connectors for any service
 - **Desktop Control**: Automate your computer, not just cloud apps
@@ -23,19 +23,19 @@ Create workflows by simply describing them in plain English:
 "Every Monday at 9am, send me an email with my calendar for the week"
 ```
 
-Genesis AI understands your intent and creates the workflow automatically.
+RayDark A understands your intent and creates the workflow automatically.
 
 ### 🔌 Auto-Generated Integrations
 Need to connect to a service we don't support yet? No problem.
 
-Genesis AI can automatically generate MCP (Model Context Protocol) servers for any API:
+RayDark A can automatically generate MCP (Model Context Protocol) servers for any API:
 - Fetches API documentation
 - Generates connector code
 - Tests automatically
 - Deploys in minutes
 
 ### 💻 Desktop Control
-Unlike cloud-only automation tools, Genesis AI can control your computer:
+Unlike cloud-only automation tools, RayDark A can control your computer:
 - Open applications
 - Manage files
 - Take screenshots
@@ -58,7 +58,7 @@ Install the companion app to:
 ## Architecture
 ```mermaid
 graph TB
-    A[User] -->|Natural Language| B[Genesis AI Core]
+    A[User] -->|Natural Language| B[RayDark A Core]
     B --> C[Workflow Engine]
     B --> D[MCP Generator]
     B --> E[Local AI Model]

@@ -1,93 +1,41 @@
 openapi: 3.0.0
 info:
-  title: Genesis AI API
-  version: 1.0.0
+  title: RayDark A API
+  version: 2.0.0
   description: |
-    REST API for Genesis AI - Universal Personal AI Assistant
-    
+    REST API for RayDark A - Multi-Agent Orchestration Ecosystem.
+
     ## Authentication
-    All endpoints require Bearer token authentication:
+    Most endpoints require Bearer token authentication:
     ```
-    Authorization: Bearer YOUR_TOKEN
+    Authorization: Bearer jwt_access_token
     ```
-    
-    Obtain token via `/auth/login` endpoint.
+
+    Obtain your token via `POST /api/auth/login`.
+    Access tokens expire after 15 minutes. Use the refresh token flow to renew.
+
+  contact:
+    name: RayDark A Team
+    url: https://raydark-a.github.io/raydark-docs
+  license:
+    name: MIT
+    url: https://github.com/raydark-a/raydark-docs/blob/main/LICENSE
 
 servers:
-  - url: https://api.genesisai.io
-    description: Production
+  - url: https://api.raydark.io
+  - description: Production server
+  - url: https://staging.api.raydark.io
+    description: Staging server
   - url: http://localhost:3000
-    description: Local Development
-
-components:
-  securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
-
-  schemas:
-    Workflow:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        name:
-          type: string
-        description:
-          type: string
-        definition:
-          type: object
-        status:
-          type: string
-          enum: [active, paused, disabled]
-        createdAt:
-          type: string
-          format: date-time
-
-    WorkflowExecution:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        workflowId:
-          type: string
-        status:
-          type: string
-          enum: [pending, running, completed, failed]
-        result:
-          type: object
-        startedAt:
-          type: string
-          format: date-time
-
-    MCPServer:
-      type: object
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        description:
-          type: string
-        tools:
-          type: array
-          items:
-            type: object
-        status:
-          type: string
-
-security:
-  - bearerAuth: []
+    description: Local development
 
 paths:
-  /auth/login:
+  # ─── AUTH ─────────────────────────────────────────────
+  /api/auth/signup:
     post:
-      tags:
-        - Authentication
-      summary: Login
+      tags: [Authentication]
+      summary: Register a new user account
+      operationId: signup
       security: []
       requestBody:
         required: true
@@ -95,33 +43,255 @@ paths:
           application/json:
             schema:
               type: object
+              required: [email, password, name]
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  minLength: 8
+                  example: securePassword123
+                name:
+                  type: string
+                  example: Jane Doe
+      responses:
+        '201':
+          description: Account created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '409':
+          description: Email already registered
+
+  /api/auth/login:
+    post:
+      tags: [Authentication]
+      summary: Authenticate and receive JWT tokens
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
               properties:
                 email:
                   type: string
                   format: email
                 password:
                   type: string
-              required:
-                - email
-                - password
       responses:
         '200':
           description: Login successful
           content:
             application/json:
               schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: Invalid credentials
+
+  # ─── AI ────────────────────────────────────────────────
+  /api/ai/generate-image:
+    post:
+      tags: [AI]
+      summary: Generate an image from a text prompt
+      operationId: generateImage
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                prompt:
+                  type: string
+                  description: Text description of the image to generate
+                  example: A futuristic city with neon lights at night
+      responses:
+        '200':
+          description: Image generated successfully
+          content:
+            application/json:
+              schema:
                 type: object
                 properties:
-                  access_token:
+                  imageUrl:
                     type: string
-                  user:
-                    type: object
+                    format: uri
+                  prompt:
+                    type: string
+                  generatedAt:
+                    type: string
+                    format: date-time
 
-  /workflows:
+  # ─── COMPANIONS ────────────────────────────────────────
+  /api/companions/status:
     get:
-      tags:
-        - Workflows
-      summary: List workflows
+      tags: [Companions]
+      summary: Get companion daemon connection status
+      operationId: getCompanionStatus
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Companion connection status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Companion'
+
+  # ─── BETA ─────────────────────────────────────────────
+  /api/beta/signup:
+    post:
+      tags: [Beta]
+      summary: Sign up for the beta program
+      operationId: betaSignup
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BetaSignupInput'
+      responses:
+        '201':
+          description: Beta signup submitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BetaSignup'
+        '409':
+          description: Email already signed up
+
+  /api/beta/signups:
+    get:
+      tags: [Beta]
+      summary: List all beta signups (admin)
+      operationId: listBetaSignups
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of beta signups
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BetaSignup'
+
+  /api/beta/invite/{id}:
+    post:
+      tags: [Beta]
+      summary: Send invitation to beta signup (admin)
+      operationId: sendBetaInvite
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Invitation sent
+
+  # ─── CHAT ─────────────────────────────────────────────
+  /api/chat/conversations:
+    get:
+      tags: [Chat]
+      summary: List user conversations
+      operationId: listConversations
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Conversation'
+
+  /api/chat/history:
+    get:
+      tags: [Chat]
+      summary: Get conversation message history
+      operationId: getChatHistory
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: conversationId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Message history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ChatMessage'
+
+  /api/chat/send:
+    post:
+      tags: [Chat]
+      summary: Send a message to the AI assistant
+      operationId: sendChatMessage
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                  example: What is the weather today?
+                conversationId:
+                  type: string
+                  format: uuid
+                  description: Continue an existing conversation
+      responses:
+        '200':
+          description: AI response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reply:
+                    type: string
+                  conversationId:
+                    type: string
+                    format: uuid
+
+  # ─── WORKFLOWS ─────────────────────────────────────────
+  /api/workflows:
+    get:
+      tags: [Workflows]
+      summary: List user workflows
+      operationId: listWorkflows
+      security:
+        - bearerAuth: []
       responses:
         '200':
           description: List of workflows
@@ -131,13 +301,73 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Workflow'
-
     post:
-      tags:
-        - Workflows
-      summary: Create workflow
+      tags: [Workflows]
+      summary: Create a new workflow
+      operationId: createWorkflow
+      security:
+        - bearerAuth: []
       requestBody:
         required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, definition]
+              properties:
+                name:
+                  type: string
+                  example: Daily Report Generator
+                description:
+                  type: string
+                definition:
+                  type: object
+                  description: DAG workflow definition
+      responses:
+        '201':
+          description: Workflow created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+
+  /api/workflows/{id}:
+    get:
+      tags: [Workflows]
+      summary: Get workflow details
+      operationId: getWorkflow
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Workflow details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+        '404':
+          description: Workflow not found
+    patch:
+      tags: [Workflows]
+      summary: Update a workflow
+      operationId: updateWorkflow
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
         content:
           application/json:
             schema:
@@ -149,89 +379,52 @@ paths:
                   type: string
                 definition:
                   type: object
-              required:
-                - name
-                - definition
-      responses:
-        '201':
-          description: Workflow created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Workflow'
-
-  /workflows/{id}:
-    get:
-      tags:
-        - Workflows
-      summary: Get workflow
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '200':
-          description: Workflow details
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Workflow'
-
-    put:
-      tags:
-        - Workflows
-      summary: Update workflow
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
+                status:
+                  type: string
+                  enum: [active, paused, disabled]
       responses:
         '200':
           description: Workflow updated
-
     delete:
-      tags:
-        - Workflows
-      summary: Delete workflow
+      tags: [Workflows]
+      summary: Delete a workflow
+      operationId: deleteWorkflow
+      security:
+        - bearerAuth: []
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: string
+            format: uuid
       responses:
         '204':
           description: Workflow deleted
 
-  /workflows/{id}/execute:
+  /api/workflows/{id}/execute:
     post:
-      tags:
-        - Workflows
-      summary: Execute workflow
+      tags: [Workflows]
+      summary: Execute a workflow
+      operationId: executeWorkflow
+      security:
+        - bearerAuth: []
       parameters:
         - name: id
           in: path
           required: true
           schema:
             type: string
+            format: uuid
       requestBody:
         content:
           application/json:
             schema:
               type: object
               properties:
-                data:
+                input:
                   type: object
+                  description: Input data for the workflow
       responses:
         '200':
           description: Execution started
@@ -240,11 +433,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/WorkflowExecution'
 
-  /marketplace/mcps:
+  # ─── MARKETPLACE ──────────────────────────────────────
+  /api/marketplace/categories:
     get:
-      tags:
-        - Marketplace
-      summary: List MCPs
+      tags: [Marketplace]
+      summary: List MCP store categories
+      operationId: listMarketplaceCategories
+      security: []
+      responses:
+        '200':
+          description: List of categories
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+
+  /api/marketplace/mcps:
+    get:
+      tags: [Marketplace]
+      summary: Browse the MCP marketplace
+      operationId: listMarketplaceMCPs
+      security: []
       parameters:
         - name: category
           in: query
@@ -254,6 +465,169 @@ paths:
           in: query
           schema:
             type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [popular, recent, rating]
+      responses:
+        '200':
+          description: List of marketplace MCPs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MCPServer'
+
+  /api/marketplace/mcps/{id}:
+    get:
+      tags: [Marketplace]
+      summary: Get MCP marketplace details
+      operationId: getMarketplaceMCP
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: MCP details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MCPServer'
+
+  /api/marketplace/mcps/{id}/install:
+    post:
+      tags: [Marketplace]
+      summary: Install an MCP from the marketplace
+      operationId: installMarketplaceMCP
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: MCP installed
+
+  /api/marketplace/mcps/{id}/uninstall:
+    post:
+      tags: [Marketplace]
+      summary: Uninstall a marketplace MCP
+      operationId: uninstallMarketplaceMCP
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: MCP uninstalled
+
+  /api/marketplace/mcps/{id}/rate:
+    post:
+      tags: [Marketplace]
+      summary: Rate and review an MCP
+      operationId: rateMarketplaceMCP
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+                review:
+                  type: string
+      responses:
+        '200':
+          description: Rating submitted
+
+  /api/marketplace/user/mcps:
+    get:
+      tags: [Marketplace]
+      summary: List user's installed marketplace MCPs
+      operationId: listUserMarketplaceMCPs
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Installed MCPs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MCPServer'
+
+  /api/marketplace/submit:
+    post:
+      tags: [Marketplace]
+      summary: Submit a new MCP to the marketplace
+      operationId: submitMarketplaceMCP
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, serviceName, code]
+              properties:
+                name:
+                  type: string
+                serviceName:
+                  type: string
+                description:
+                  type: string
+                category:
+                  type: string
+                icon:
+                  type: string
+                price:
+                  type: number
+                code:
+                  type: string
+                tools:
+                  type: object
+      responses:
+        '201':
+          description: MCP submitted
+
+  # ─── MCPS ─────────────────────────────────────────────
+  /api/mcps:
+    get:
+      tags: [MCPs]
+      summary: List all available MCPs
+      operationId: listMCPs
+      security: []
       responses:
         '200':
           description: List of MCPs
@@ -263,3 +637,653 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/MCPServer'
+
+  /api/mcps/my:
+    get:
+      tags: [MCPs]
+      summary: List my installed MCPs
+      operationId: listMyMCPs
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: My installed MCPs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MCPServer'
+
+  /api/mcps/{id}:
+    get:
+      tags: [MCPs]
+      summary: Get MCP details
+      operationId: getMCP
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: MCP details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MCPServer'
+
+  /api/mcps/{id}/install:
+    post:
+      tags: [MCPs]
+      summary: Install an MCP
+      operationId: installMCP
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: MCP installed
+
+  # ─── MCP GENERATOR ─────────────────────────────────────
+  /api/mcp-generator/generate:
+    post:
+      tags: [MCP Generator]
+      summary: Auto-generate an MCP from API documentation
+      operationId: generateMCP
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [apiDocsUrl, description]
+              properties:
+                apiDocsUrl:
+                  type: string
+                  format: uri
+                  description: URL to the API documentation (OpenAPI/Swagger)
+                description:
+                  type: string
+                  description: Description of the MCP to generate
+      responses:
+        '200':
+          description: MCP generated
+
+  /api/mcp-generator/list:
+    get:
+      tags: [MCP Generator]
+      summary: List auto-generated MCPs
+      operationId: listGeneratedMCPs
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of generated MCPs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MCPServer'
+
+  # ─── FEEDBACK ─────────────────────────────────────────
+  /api/feedback/submit:
+    post:
+      tags: [Feedback]
+      summary: Submit user feedback with optional screenshot
+      operationId: submitFeedback
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [type, message]
+              properties:
+                type:
+                  type: string
+                  enum: [bug, feature, improvement, other]
+                message:
+                  type: string
+                url:
+                  type: string
+                  format: uri
+                userAgent:
+                  type: string
+                screenshot:
+                  type: string
+                  format: binary
+                  description: Optional screenshot attachment
+      responses:
+        '201':
+          description: Feedback submitted
+
+  /api/feedback/my:
+    get:
+      tags: [Feedback]
+      summary: Get my submitted feedback
+      operationId: listMyFeedback
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of feedback entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Feedback'
+
+  # ─── RGDP (GDPR) ──────────────────────────────────────
+  /api/rgpd/erasure:
+    post:
+      tags: [GDPR]
+      summary: Request personal data erasure
+      operationId: requestErasure
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: Reason for erasure request
+                gracePeriodDays:
+                  type: integer
+                  default: 30
+                  description: Grace period before data is permanently deleted
+      responses:
+        '201':
+          description: Erasure request created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErasureRequest'
+
+  /api/rgpd/erasure/{requestId}:
+    get:
+      tags: [GDPR]
+      summary: Get erasure request status
+      operationId: getErasureStatus
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Erasure request status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErasureRequest'
+    delete:
+      tags: [GDPR]
+      summary: Cancel an erasure request
+      operationId: cancelErasure
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Erasure request cancelled
+
+  /api/rgpd/erasure/admin/execute:
+    post:
+      tags: [GDPR]
+      summary: Execute scheduled data deletions (admin)
+      operationId: executeErasures
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Scheduled erasures executed
+
+  # ─── SYNC ─────────────────────────────────────────────
+  /api/sync/memories:
+    post:
+      tags: [Sync]
+      summary: Sync encrypted memories across devices
+      operationId: syncMemories
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payload, importance, checksum]
+              properties:
+                payload:
+                  type: string
+                  description: AES-256-GCM encrypted memory payload
+                importance:
+                  type: integer
+                  minimum: 1
+                  maximum: 10
+                checksum:
+                  type: string
+                  description: SHA-256 checksum for integrity verification
+      responses:
+        '200':
+          description: Memories synced
+
+  /api/sync/agents:
+    post:
+      tags: [Sync]
+      summary: Sync encrypted agent definitions across devices
+      operationId: syncAgents
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [encryptedPayload, checksum]
+              properties:
+                encryptedPayload:
+                  type: string
+                  description: AES-256-GCM encrypted agent payload
+                checksum:
+                  type: string
+      responses:
+        '200':
+          description: Agents synced
+
+  # ─── SYSTEM ───────────────────────────────────────────
+  /api/system/health:
+    get:
+      tags: [System]
+      summary: Health check endpoint
+      operationId: healthCheck
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  database:
+                    type: string
+                    example: connected
+                  memory:
+                    type: object
+                    properties:
+                      heapUsed:
+                        type: number
+                      heapTotal:
+                        type: number
+                  timestamp:
+                    type: string
+                    format: date-time
+                  uptime:
+                    type: number
+
+  /api/system/stats:
+    get:
+      tags: [System]
+      summary: Get user account statistics
+      operationId: getUserStats
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  workflowCount:
+                    type: integer
+                  mcpCount:
+                    type: integer
+                  memoryCount:
+                    type: integer
+                  conversationCount:
+                    type: integer
+                  storageUsed:
+                    type: string
+                    description: Human-readable storage usage
+                  createdAt:
+                    type: string
+                    format: date-time
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        JWT access token obtained from `POST /api/auth/login`.
+        Access tokens expire after 15 minutes.
+
+  schemas:
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          description: JWT access token (15 min expiry)
+        refresh_token:
+          type: string
+          description: JWT refresh token (7 day expiry)
+        user:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            email:
+              type: string
+              format: email
+            name:
+              type: string
+            createdAt:
+              type: string
+              format: date-time
+
+    Companion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        socketId:
+          type: string
+          nullable: true
+        deviceName:
+          type: string
+          nullable: true
+        platform:
+          type: string
+          nullable: true
+        version:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [online, offline, away]
+        lastSeen:
+          type: string
+          format: date-time
+          nullable: true
+
+    Conversation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          nullable: true
+        messageCount:
+          type: integer
+        lastMessageAt:
+          type: string
+          format: date-time
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ChatMessage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        conversationId:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum: [user, assistant, system]
+        content:
+          type: string
+        attachments:
+          type: object
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    Workflow:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        definition:
+          type: object
+          description: DAG workflow definition with nodes and edges
+        status:
+          type: string
+          enum: [active, paused, disabled]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    WorkflowExecution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        workflowId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, running, completed, failed]
+        input:
+          type: object
+          nullable: true
+        result:
+          type: object
+          nullable: true
+        error:
+          type: string
+          nullable: true
+        startedAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+
+    MCPServer:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        serviceName:
+          type: string
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        icon:
+          type: string
+          nullable: true
+        price:
+          type: number
+          format: decimal
+        rating:
+          type: number
+          format: decimal
+        downloads:
+          type: integer
+        version:
+          type: string
+        tools:
+          type: object
+          description: MCP tool definitions
+        status:
+          type: string
+          enum: [active, disabled, deprecated]
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    BetaSignup:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        useCase:
+          type: string
+        techLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        os:
+          type: string
+        why:
+          type: string
+        status:
+          type: string
+          enum: [pending, invited, approved, rejected]
+        inviteCode:
+          type: string
+          nullable: true
+        invitedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    BetaSignupInput:
+      type: object
+      required: [email, name, useCase, techLevel, os]
+      properties:
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+        useCase:
+          type: string
+          description: How you plan to use RayDark A
+        techLevel:
+          type: string
+          enum: [beginner, intermediate, advanced]
+        os:
+          type: string
+          enum: [windows, macos, linux]
+        why:
+          type: string
+          description: Why you want early access
+
+    Feedback:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [bug, feature, improvement, other]
+        message:
+          type: string
+        url:
+          type: string
+          nullable: true
+        userAgent:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+
+    ErasureRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        userId:
+          type: string
+          format: uuid
+        reason:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [pending, processing, completed, cancelled]
+        gracePeriodDays:
+          type: integer
+        scheduledFor:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time

@@ -4,13 +4,13 @@ sidebar_position: 1
 
 # Advanced Topics - Vue d'ensemble
 
-Documentation avancée pour l'optimisation, le scaling et les patterns complexes de Genesis AI.
+Documentation avancée pour l'optimisation, le scaling et les patterns complexes de RayDark A.
 
 ---
 
 ## 📚 Sujets Avancés
 
-Cette section couvre les sujets techniques avancés pour les utilisateurs expérimentés de Genesis AI.
+Cette section couvre les sujets techniques avancés pour les utilisateurs expérimentés de RayDark A.
 
 ---
 

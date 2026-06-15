@@ -2,13 +2,13 @@
 sidebar_position: 1
 ---
 
-# Genesis AI - Documentation Complète
+# RayDark A - Documentation Complète
 
-**Bienvenue dans la documentation officielle de Genesis AI** - l'écosystème d'orchestration AI distribué de nouvelle génération.
+**Bienvenue dans la documentation officielle de RayDark A** - l'écosystème d'orchestration AI distribué de nouvelle génération.
 
 ## 🌐 Vue d'ensemble
 
-Genesis AI est une plateforme unifiée d'intelligence artificielle composée de **12 projets interconnectés** formant un écosystème distribué complet. Chaque projet joue un rôle spécifique dans l'orchestration, l'exécution, et la coordination des workflows AI.
+RayDark A est une plateforme unifiée d'intelligence artificielle composée de **12 projets interconnectés** formant un écosystème distribué complet. Chaque projet joue un rôle spécifique dans l'orchestration, l'exécution, et la coordination des workflows AI.
 
 ### 🎯 Objectif Principal
 
@@ -26,18 +26,18 @@ Fournir un **assistant personnel AI universel** capable de :
 ```mermaid
 graph TB
     subgraph "Interface Layer"
-        Desktop[Genesis Desktop<br/>Electron + Vite]
-        Mobile[Genesis Mobile<br/>Expo/React Native]
+        Desktop[RayDark Desktop<br/>Electron + Vite]
+        Mobile[RayDark Mobile<br/>Expo/React Native]
         Web[Web Portal<br/>Next.js]
         Extension[Browser Extension<br/>Chrome MV3]
     end
 
     subgraph "Core Brain"
-        Nexus[Genesis Nexus<br/>A2A Protocol + Routing]
+        Nexus[RayDark Nexus<br/>A2A Protocol + Routing]
     end
 
     subgraph "Execution Layer"
-        Temporal[Genesis Temporal<br/>Go Workflow Server]
+        Temporal[RayDark Temporal<br/>Go Workflow Server]
         Igon7[igon7 Engine<br/>Deno Workflow DAG]
         Clisis[Clisis Agent<br/>System Integration]
     end
@@ -45,7 +45,7 @@ graph TB
     subgraph "Infrastructure"
         CloudAPI[Cloud API<br/>Zero-Knowledge Sync]
         Marketplace[Marketplace<br/>Blueprint Trading]
-        Ops[Genesis Ops<br/>DevOps & Monitoring]
+        Ops[RayDark Ops<br/>DevOps & Monitoring]
     end
 
     Desktop --> Nexus
@@ -68,7 +68,7 @@ graph TB
 
 ---
 
-## 📦 Les 12 Projets Genesis
+## 📦 Les 12 Projets RayDark
 
 ### 1. **igon7 Engine** (Deno + PNPM)
 **Rôle :** Moteur d'orchestration de workflows DAG
@@ -83,7 +83,7 @@ graph TB
 
 ---
 
-### 2. **Genesis Nexus** (Deno)
+### 2. **RayDark Nexus** (Deno)
 **Rôle :** Cerveau central - Routage neural et protocole A2A
 
 - **Runtime :** Deno
@@ -92,7 +92,7 @@ graph TB
 - **État :** Gestion unifiée de l'état global du système
 - **Simulations :** Scripts de test et simulation de scénarios
 
-📖 [Documentation détaillée →](./genesis-nexus/overview)
+📖 [Documentation détaillée →](./raydark-nexus/overview)
 
 ---
 
@@ -109,20 +109,20 @@ graph TB
 
 ---
 
-### 4. **Genesis Temporal** (Go)
+### 4. **RayDark Temporal** (Go)
 **Rôle :** Serveur de workflows durables
 
 - **Runtime :** Go 1.26.0
-- **Base :** Fork de Temporal Server optimisé pour Genesis
+- **Base :** Fork de Temporal Server optimisé pour RayDark
 - **Fonctionnalité :** Exécution durable avec garanties de cohérence
 - **Couche CHASM :** Coordination de machines à états hétérogènes
 - **Persistance :** SQLite (local) ou PostgreSQL (production)
 
-📖 [Documentation détaillée →](./genesis-temporal/overview)
+📖 [Documentation détaillée →](./raydark-temporal/overview)
 
 ---
 
-### 5. **Genesis Cloud API** (Node.js + NestJS)
+### 5. **RayDark Cloud API** (Node.js + NestJS)
 **Rôle :** Hub de synchronisation zero-knowledge
 
 - **Runtime :** Node.js avec framework NestJS
@@ -135,7 +135,7 @@ graph TB
 
 ---
 
-### 6. **Genesis Desktop** (Electron + Vite)
+### 6. **RayDark Desktop** (Electron + Vite)
 **Rôle :** Application desktop principale
 
 - **Framework :** Electron avec bundler Vite
@@ -144,11 +144,11 @@ graph TB
 - **IPC :** Communication secure entre main et renderer processes
 - **Build :** Packaging multi-plateforme (Windows, macOS, Linux)
 
-📖 [Documentation détaillée →](./desktop-apps/genesis-desktop)
+📖 [Documentation détaillée →](./desktop-apps/raydark-desktop)
 
 ---
 
-### 7. **Genesis Companion** (Electron)
+### 7. **RayDark Companion** (Electron)
 **Rôle :** Interface desktop secondaire
 
 - **Framework :** Electron
@@ -156,11 +156,11 @@ graph TB
 - **Fonctionnalité :** Vue complémentaire et contrôles rapides
 - **Sync :** Connexion au Nexus local ou distant
 
-📖 [Documentation détaillée →](./desktop-apps/genesis-companion)
+📖 [Documentation détaillée →](./desktop-apps/raydark-companion)
 
 ---
 
-### 8. **Genesis Mobile** (Expo/React Native)
+### 8. **RayDark Mobile** (Expo/React Native)
 **Rôle :** Cockpit de validation à distance
 
 - **Framework :** Expo avec React Native
@@ -173,7 +173,7 @@ graph TB
 
 ---
 
-### 9. **Genesis Web Portal** (Next.js)
+### 9. **RayDark Web Portal** (Next.js)
 **Rôle :** Portail web et landing page
 
 - **Framework :** Next.js 14+ avec App Router
@@ -186,7 +186,7 @@ graph TB
 
 ---
 
-### 10. **Genesis Extension** (Chrome MV3)
+### 10. **RayDark Extension** (Chrome MV3)
 **Rôle :** Extension navigateur pour injection de contexte
 
 - **Platform :** Chrome Manifest V3
@@ -199,7 +199,7 @@ graph TB
 
 ---
 
-### 11. **Genesis Marketplace** (Deno)
+### 11. **RayDark Marketplace** (Deno)
 **Rôle :** Marketplace décentralisé de blueprints d'agents
 
 - **Runtime :** Deno
@@ -212,7 +212,7 @@ graph TB
 
 ---
 
-### 12. **Genesis Ops** (Shell/Docker)
+### 12. **RayDark Ops** (Shell/Docker)
 **Rôle :** Infrastructure DevOps et monitoring
 
 - **Outils :** Docker, Kubernetes, Shell scripts
@@ -221,13 +221,13 @@ graph TB
 - **Monitoring :** Prometheus, Grafana, alerting
 - **Sécurité :** Hardening et audits automatisés
 
-📖 [Documentation détaillée →](./genesis-ops/overview)
+📖 [Documentation détaillée →](./raydark-ops/overview)
 
 ---
 
 ## 🔐 Modèle de Sécurité
 
-Genesis AI implémente un **modèle de sécurité zero-knowledge** avec plusieurs couches de protection :
+RayDark A implémente un **modèle de sécurité zero-knowledge** avec plusieurs couches de protection :
 
 ```mermaid
 graph LR
@@ -261,7 +261,7 @@ graph LR
 
 - **Deno** v1.40+ pour les projets Deno
 - **Node.js** v20+ pour les projets Node.js
-- **Go** 1.26+ pour Genesis Temporal
+- **Go** 1.26+ pour RayDark Temporal
 - **PNPM** pour le monorepo igon7
 - **Docker** pour le déploiement infrastructure
 
@@ -269,7 +269,7 @@ graph LR
 
 ```bash
 # 1. Cloner le dépôt
-git clone https://github.com/genesisAI4/genesis-docs.git
+git clone https://github.com/raydark-a/genesis-docs.git
 cd genesis_deno
 
 # 2. Installer les dépendances igon7
@@ -281,7 +281,7 @@ cd ../genesis-mobile && npm install
 # 4. Installer les dépendances cloud-api
 cd ../genesis-cloud-api && npm install
 
-# 5. Démarrer Genesis Temporal (Go)
+# 5. Démarrer RayDark Temporal (Go)
 cd ../genesis-temporal
 make start
 
@@ -300,8 +300,8 @@ deno task dev
 sequenceDiagram
     participant User as Utilisateur
     participant Desktop as Desktop App
-    participant Nexus as Genesis Nexus
-    participant Temporal as Genesis Temporal
+    participant Nexus as RayDark Nexus
+    participant Temporal as RayDark Temporal
     participant Igon7 as igon7 Engine
     participant Cloud as Cloud API
     participant Mobile as Mobile App
@@ -321,7 +321,7 @@ sequenceDiagram
 
 ## 🎨 Design System
 
-Genesis AI utilise un **design system unifié** basé sur :
+RayDark A utilise un **design system unifié** basé sur :
 
 - **Glassmorphism** : Effets de verre dépoli pour une esthétique premium
 - **Material Design 3** : Principes de design Google modernisés
@@ -329,7 +329,7 @@ Genesis AI utilise un **design system unifié** basé sur :
 - **Framer Motion** : Animations fluides et réactives
 - **Radix UI** : Composants accessibles et sans style
 
-📖 [Design System complet →](https://github.com/genesisAI4/genesis-core/blob/main/DESIGN_SYSTEM.md)
+📖 [Design System complet →](https://github.com/raydark-a/genesis-core/blob/main/DESIGN_SYSTEM.md)
 
 ---
 
@@ -345,15 +345,15 @@ Genesis AI utilise un **design system unifié** basé sur :
 
 ## 🤝 Communauté
 
-- **Discord :** [Rejoindre la communauté](https://discord.gg/genesisai)
-- **X (Twitter) :** [@genesis_ai](https://x.com/genesis_ai)
-- **GitHub :** [github.com/genesisAI4](https://github.com/genesisAI4)
+- **Discord :** [Rejoindre la communauté](https://discord.gg/raydark)
+- **X (Twitter) :** [@raydark_a](https://x.com/raydark_a)
+- **GitHub :** [github.com/raydark-a](https://github.com/raydark-a)
 
 ---
 
 ## 📄 Licence
 
-Genesis AI est distribué sous licence MIT. Consultez le fichier `LICENSE` dans chaque dépôt de projet.
+RayDark A est distribué sous licence MIT. Consultez le fichier `LICENSE` dans chaque dépôt de projet.
 
 ---
 

@@ -38,7 +38,7 @@ graph TB
 ```json
 {
   "manifest_version": 3,
-  "name": "Genesis AI Extension",
+  "name": "RayDark A Extension",
   "version": "1.0.0",
   
   "action": {
@@ -156,7 +156,7 @@ export function App() {
   
   return (
     <div className="w-80 p-4">
-      <h1 className="text-lg font-bold">Genesis AI</h1>
+      <h1 className="text-lg font-bold">RayDark A</h1>
       {context && (
         <div>
           <h2 className="text-sm font-semibold">{context.title}</h2>

@@ -2,9 +2,9 @@
 sidebar_position: 2
 ---
 
-# Genesis Ops - Installation
+# RayDark Ops - Installation
 
-Guide d'installation de Genesis Ops.
+Guide d'installation de RayDark Ops.
 
 ---
 

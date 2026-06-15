@@ -2,9 +2,9 @@
 sidebar_position: 1
 ---
 
-# Genesis Companion - Vue d'ensemble
+# RayDark Companion - Vue d'ensemble
 
-**Genesis Companion** est l'application desktop secondaire de Genesis AI, une interface légère toujours-visible pour un accès rapide aux fonctionnalités principales.
+**RayDark Companion** est l'application desktop secondaire de RayDark A, une interface légère toujours-visible pour un accès rapide aux fonctionnalités principales.
 
 ---
 
@@ -30,7 +30,7 @@ graph TB
     
     subgraph "External"
         Nexus[Nexus Local]
-        Desktop[Genesis Desktop]
+        Desktop[RayDark Desktop]
     end
     
     UI --> Tray
@@ -79,10 +79,10 @@ companionWindow = new BrowserWindow({
 
 ## 🎨 Interface
 
-L'interface utilise le **design system glassmorphism** de Genesis :
+L'interface utilise le **design system glassmorphism** de RayDark :
 - Effet de verre dépoli
 - Transparence et flou
-- Couleurs de marque Genesis
+- Couleurs de marque RayDark
 - Animations fluides
 
 📖 [Documentation complète →](./companion/features)
@@ -91,7 +91,7 @@ L'interface utilise le **design system glassmorphism** de Genesis :
 
 ## 🔗 Liens avec Desktop
 
-Companion fonctionne en tandem avec Genesis Desktop :
+Companion fonctionne en tandem avec RayDark Desktop :
 - Partage le même Nexus embarqué
 - Synchronisation des états
 - Actions complémentaires

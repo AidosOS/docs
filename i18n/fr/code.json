@@ -1,0 +1,46 @@
+{
+  "RayDark A Documentation": {
+    "message": "Documentation RayDark A",
+    "description": "The title in the navbar"
+  },
+  "RayDark A - Agent Ecosystem | Orchestration, Sécurité & IA Multi-Agents": {
+    "message": "RayDark A - Agent Ecosystem | Orchestration, Sécurité & IA Multi-Agents",
+    "description": "The tagline"
+  },
+  "Docs": {
+    "message": "Documentation",
+    "description": "The docs navbar label"
+  },
+  "API": {
+    "message": "API",
+    "description": "The API dropdown label in navbar"
+  },
+  "API Playground": {
+    "message": "Terrain de jeu API",
+    "description": "Link to API playground"
+  },
+  "REST API": {
+    "message": "API REST",
+    "description": "REST API nav label"
+  },
+  "GraphQL": {
+    "message": "GraphQL",
+    "description": "GraphQL nav label"
+  },
+  "gRPC": {
+    "message": "gRPC",
+    "description": "gRPC nav label"
+  },
+  "WebSocket": {
+    "message": "WebSocket",
+    "description": "WebSocket nav label"
+  },
+  "SDK": {
+    "message": "SDK",
+    "description": "SDK nav label"
+  },
+  "GitHub": {
+    "message": "GitHub",
+    "description": "GitHub nav label"
+  }
+}

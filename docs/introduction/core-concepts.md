@@ -2,9 +2,9 @@
 sidebar_position: 3
 ---
 
-# Concepts Fondamentaux de Genesis AI
+# Concepts Fondamentaux de RayDark A
 
-Ce document présente les concepts clés que vous devez comprendre pour maîtriser l'écosystème Genesis AI.
+Ce document présente les concepts clés que vous devez comprendre pour maîtriser l'écosystème RayDark A.
 
 ---
 
@@ -12,7 +12,7 @@ Ce document présente les concepts clés que vous devez comprendre pour maîtris
 
 ### Qu'est-ce qu'un Agent AI ?
 
-Un **agent AI** dans Genesis est une entité autonome capable de :
+Un **agent AI** dans RayDark est une entité autonome capable de :
 - **Percevoir** son environnement via des capteurs ou des APIs
 - **Raisonner** sur l'état du monde et les objectifs
 - **Agir** via des outils, des APIs, ou des commandes système
@@ -31,7 +31,7 @@ graph LR
 
 ### Multi-Agent Systems (MAS)
 
-Genesis utilise une **architecture multi-agents** où plusieurs agents spécialisés collaborent :
+RayDark utilise une **architecture multi-agents** où plusieurs agents spécialisés collaborent :
 
 | Type d'Agent | Rôle | Exemple |
 |--------------|------|---------|
@@ -47,7 +47,7 @@ Genesis utilise une **architecture multi-agents** où plusieurs agents spéciali
 
 ### Qu'est-ce qu'un Workflow ?
 
-Un **workflow** est une séquence orchestrée de tâches qui transforme une entrée en sortie. Dans Genesis, les workflows sont :
+Un **workflow** est une séquence orchestrée de tâches qui transforme une entrée en sortie. Dans RayDark, les workflows sont :
 
 - **Déclaratifs** : Vous décrivez le "quoi", pas le "comment"
 - **Durables** : Ils survivent aux redémarrages et pannes
@@ -56,7 +56,7 @@ Un **workflow** est une séquence orchestrée de tâches qui transforme une entr
 
 ### Directed Acyclic Graph (DAG)
 
-Les workflows Genesis sont modélisés comme des **DAG** (Graphes Orientés Acycliques) :
+Les workflows RayDark sont modélisés comme des **DAG** (Graphes Orientés Acycliques) :
 
 ```mermaid
 graph TD
@@ -106,7 +106,7 @@ graph LR
     Encrypt --> App
 ```
 
-### Implémentation dans Genesis
+### Implémentation dans RayDark
 
 1. **Génération de clés** : Chaque utilisateur génère une master key locale
 2. **Chiffrement client** : Les données sont chiffrées AVANT envoi au cloud
@@ -130,7 +130,7 @@ graph LR
 
 ### Vue d'ensemble
 
-**A2A** est le protocole de communication inter-agents développé pour Genesis. Il permet à des agents hétérogènes de :
+**A2A** est le protocole de communication inter-agents développé pour RayDark. Il permet à des agents hétérogènes de :
 - Se **découvrir** mutuellement
 - **Router** des messages de manière intelligente
 - **Négocier** des tâches et responsabilités
@@ -214,7 +214,7 @@ Chaque agent s'exécute dans un **environnement isolé** pour :
 
 ### Implémentation Deno
 
-Genesis utilise **Deno** pour son modèle de sécurité natif :
+RayDark utilise **Deno** pour son modèle de sécurité natif :
 
 ```typescript
 // Exécution avec permissions limitées
@@ -268,7 +268,7 @@ Une **exécution durable** est une exécution qui garantit la complétion même 
 
 ### Mécanisme Temporal
 
-Genesis Temporal utilise l'**event sourcing** pour la durabilité :
+RayDark Temporal utilise l'**event sourcing** pour la durabilité :
 
 ```mermaid
 sequenceDiagram
@@ -344,7 +344,7 @@ graph LR
 
 ## 📊 Unified State Management
 
-### État Global Genesis
+### État Global RayDark
 
 L'**état unifié** est une vue cohérente et synchronisée de tous les composants du système :
 
@@ -375,7 +375,7 @@ graph TB
 
 ### CRDT (Conflict-free Replicated Data Types)
 
-Genesis utilise des **CRDT** pour la synchronisation sans conflit :
+RayDark utilise des **CRDT** pour la synchronisation sans conflit :
 
 - **G-Counter** : Compteur qui ne fait qu'incrémenter
 - **PN-Counter** : Compteur qui incrémente et décrémente
@@ -385,7 +385,7 @@ Genesis utilise des **CRDT** pour la synchronisation sans conflit :
 ### Exemple de Code
 
 ```typescript
-import { CRDTCounter } from "@genesis/crdt";
+import { CRDTCounter } from "@raydark/crdt";
 
 const counter = new CRDTCounter("workflow-executions");
 
@@ -407,7 +407,7 @@ console.log(counter.value); // → 4 (si remote avait 2)
 
 ### Système de Design
 
-Genesis utilise un **design system** basé sur des tokens :
+RayDark utilise un **design system** basé sur des tokens :
 
 ```typescript
 // DESIGN_SYSTEM.md
@@ -452,7 +452,7 @@ const tokens = {
 
 ### Trois Piliers
 
-Genesis implémente les **trois piliers de l'observabilité** :
+RayDark implémente les **trois piliers de l'observabilité** :
 
 ```mermaid
 graph TB
@@ -502,11 +502,11 @@ graph LR
 
 ### Simulations Nexus
 
-Genesis Nexus inclut des **scripts de simulation** pour tester des scénarios complexes :
+RayDark Nexus inclut des **scripts de simulation** pour tester des scénarios complexes :
 
 ```typescript
 // simulation_scenario.ts
-import { SimulationEngine } from "@genesis/nexus";
+import { SimulationEngine } from "@raydark/nexus";
 
 const scenario = {
   name: "High Load Agent Routing",
@@ -528,7 +528,7 @@ await engine.report(); // → Metrics, bottlenecks, recommendations
 
 ## 📚 Références
 
-- [A2A Protocol Specification](./genesis-nexus/a2a-protocol)
+- [A2A Protocol Specification](./raydark-nexus/a2a-protocol)
 - [Security Model Deep Dive](./introduction/security-model)
 - [Workflow Patterns](./advanced/workflow-patterns)
 - [Testing Best Practices](./contributing/testing)

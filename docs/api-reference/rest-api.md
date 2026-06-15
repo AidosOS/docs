@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # REST API
 
-Documentation de l'API REST de Genesis AI.
+Documentation de l'API REST de RayDark A.
 
 ---
 

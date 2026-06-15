@@ -4,13 +4,13 @@ sidebar_position: 1
 
 # API Reference - Vue d'ensemble
 
-Documentation complète des APIs de Genesis AI.
+Documentation complète des APIs de RayDark A.
 
 ---
 
 ## 📡 APIs Disponibles
 
-Genesis AI expose plusieurs APIs pour l'intégration avec des systèmes externes.
+RayDark A expose plusieurs APIs pour l'intégration avec des systèmes externes.
 
 ---
 

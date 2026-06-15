@@ -2,15 +2,15 @@
 sidebar_position: 2
 ---
 
-# Architecture du Système Genesis
+# Architecture du Système RayDark
 
-Cette page présente une vue d'ensemble approfondie de l'architecture du système Genesis AI, de ses composants interconnectés et des principes de conception qui guident son développement.
+Cette page présente une vue d'ensemble approfondie de l'architecture du système RayDark A, de ses composants interconnectés et des principes de conception qui guident son développement.
 
 ---
 
 ## 🏛️ Vue d'ensemble Architecturale
 
-Genesis AI suit une **architecture distribuée en couches** où chaque projet joue un rôle spécifique dans le flux de traitement des requêtes AI et de l'orchestration de workflows.
+RayDark A suit une **architecture distribuée en couches** où chaque projet joue un rôle spécifique dans le flux de traitement des requêtes AI et de l'orchestration de workflows.
 
 ### Principes Architecturaux Fondamentaux
 
@@ -27,19 +27,19 @@ Genesis AI suit une **architecture distribuée en couches** où chaque projet jo
 ```mermaid
 graph TB
     subgraph "Couche Interface (Frontend)"
-        Desktop[Genesis Desktop<br/>Electron + Vite + React]
-        Companion[Genesis Companion<br/>Electron + Glassmorphism]
-        Mobile[Genesis Mobile<br/>Expo + React Native]
+        Desktop[RayDark Desktop<br/>Electron + Vite + React]
+        Companion[RayDark Companion<br/>Electron + Glassmorphism]
+        Mobile[RayDark Mobile<br/>Expo + React Native]
         Web[Web Portal<br/>Next.js 14+]
         Extension[Browser Extension<br/>Chrome MV3]
     end
 
     subgraph "Couche Intelligente (Brain)"
-        Nexus[Genesis Nexus<br/>Deno + A2A Protocol]
+        Nexus[RayDark Nexus<br/>Deno + A2A Protocol]
     end
 
     subgraph "Couche Exécution (Workers)"
-        Temporal[Genesis Temporal<br/>Go 1.26 + CHASM]
+        Temporal[RayDark Temporal<br/>Go 1.26 + CHASM]
         Igon7[igon7 Engine<br/>Deno + PNPM + Turborepo]
         Clisis[Clisis Agent<br/>Deno + Guardian Layer]
     end
@@ -47,7 +47,7 @@ graph TB
     subgraph "Couche Infrastructure (Backend)"
         CloudAPI[Cloud API<br/>NestJS + PostgreSQL]
         Marketplace[Marketplace<br/>Deno + Smart Contracts]
-        Ops[Genesis Ops<br/>Docker + K8s + Monitoring]
+        Ops[RayDark Ops<br/>Docker + K8s + Monitoring]
     end
 
     Desktop -.->|IPC| Nexus
@@ -99,7 +99,7 @@ graph LR
     dag -->|Génère| executor
     executor -->|Rapporte| monitor
 
-    executor -->|Utilise| Temporal[Genesis Temporal]
+    executor -->|Utilise| Temporal[RayDark Temporal]
     monitor -->|Envoie| CloudAPI[Cloud API]
 ```
 
@@ -111,7 +111,7 @@ graph LR
 
 ---
 
-### 2. Genesis Nexus - Protocole A2A
+### 2. RayDark Nexus - Protocole A2A
 
 ```mermaid
 graph TB
@@ -192,7 +192,7 @@ graph TB
 
 ---
 
-### 4. Genesis Temporal - CHASM Layer
+### 4. RayDark Temporal - CHASM Layer
 
 ```mermaid
 graph TB
@@ -271,8 +271,8 @@ sequenceDiagram
     autonumber
     participant U as Utilisateur
     participant D as Desktop App
-    participant N as Genesis Nexus
-    participant T as Genesis Temporal
+    participant N as RayDark Nexus
+    participant T as RayDark Temporal
     participant I as igon7 Engine
     participant C as Clisis Agent
     participant CA as Cloud API
@@ -444,7 +444,7 @@ graph LR
 
 ```mermaid
 gantt
-    title Évolution de l'Architecture Genesis
+    title Évolution de l'Architecture RayDark
     dateFormat YYYY-MM
     section Core
     Nexus v1 :done, n1, 2024-01, 2024-06
@@ -463,7 +463,7 @@ gantt
 ## 📚 Références
 
 - [Documentation igon7](./igon7-engine/overview)
-- [Documentation Nexus](./genesis-nexus/overview)
-- [Documentation Temporal](./genesis-temporal/overview)
-- [Design System](https://github.com/genesisAI4/genesis-core/blob/main/DESIGN_SYSTEM.md)
-- [AGENTS.md](https://github.com/genesisAI4/genesis_deno/blob/main/AGENTS.md)
+- [Documentation Nexus](./raydark-nexus/overview)
+- [Documentation Temporal](./raydark-temporal/overview)
+- [Design System](https://github.com/raydark-a/genesis-core/blob/main/DESIGN_SYSTEM.md)
+- [AGENTS.md](https://github.com/raydark-a/genesis_deno/blob/main/AGENTS.md)

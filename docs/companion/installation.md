@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Companion - Installation
 
-Guide d'installation de Genesis Companion.
+Guide d'installation de RayDark Companion.
 
 ---
 
